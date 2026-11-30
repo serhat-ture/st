@@ -79,6 +79,11 @@ export interface LegalSectionCopy {
 }
 
 export interface SiteDictionary {
+  common: {
+    copyEmailLabel: string;
+    copiedEmailLabel: string;
+    copyEmailAriaLabel: string;
+  };
   meta: {
     title: string;
     description: string;
@@ -172,6 +177,8 @@ export interface SiteDictionary {
     subtitle: string;
     detailLinkLabel: string;
     backToListLabel: string;
+    prevCaseLabel: string;
+    nextCaseLabel: string;
     problemHeading: string;
     solutionHeading: string;
     architectureHeading: string;
@@ -205,6 +212,7 @@ export interface SiteDictionary {
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
+    briefCta: string;
   };
   legal: {
     pageTitle: string;
@@ -228,6 +236,7 @@ export interface SiteDictionary {
     tagline: string;
     location: string;
     legalLinkLabel: string;
+    briefLinkLabel: string;
     copyright: string;
     subline: string;
   };
@@ -235,6 +244,11 @@ export interface SiteDictionary {
 
 export const DICTIONARY: Record<Locale, SiteDictionary> = {
   tr: {
+    common: {
+      copyEmailLabel: "E-postayı Kopyala",
+      copiedEmailLabel: "Kopyalandı",
+      copyEmailAriaLabel: "info@normturk.dev adresini panoya kopyala",
+    },
     meta: {
       title: "NormTürk — Kurumlar İçin Yeni Nesil Dijital Standartlar",
       description:
@@ -268,10 +282,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       primaryCtaSubject: "NormT%C3%BCrk%20Kurumsal%20Mimari%20Talebi",
       secondaryCta: "Mimariyi İncele",
       specs: [
-        { label: "Mimari Model", value: "Yeni Nesil Edge" },
-        { label: "Hedef Performans", value: "100 / 100 CWV" },
+        { label: "Kurum Odağı", value: "Kamu & Eğitim" },
+        { label: "Ölçek Hedefi", value: "Yüksek Trafik" },
         { label: "Mevzuat Uyum", value: "KVKK & WCAG" },
-        { label: "Saldırı Yüzeyi", value: "Veritabanısız" },
+        { label: "Teslim Süresi", value: "3–5 Hafta" },
       ],
       preview: {
         browserUrl: "istihdam.belediye.gov.tr",
@@ -503,8 +517,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       title: "Seçili kurumsal mimariler.",
       subtitle:
         "Her biri yüksek erişilebilirlik, sıfır bakım yükü ve kurumsal saygınlık hedeflenerek kurgulanmış referans konsept arayüzleri.",
-      detailLinkLabel: "Detayı İncele",
+      detailLinkLabel: "Detayı & Demoyu İncele",
       backToListLabel: "Tüm Vakalara Dön",
+      prevCaseLabel: "Önceki Vaka",
+      nextCaseLabel: "Sonraki Vaka",
       problemHeading: "Karşılaşılan Problem",
       solutionHeading: "Mimari Çözüm",
       architectureHeading: "Öne Çıkan Mimari Kararlar",
@@ -514,7 +530,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "belediye-istihdam",
           category: "İstihdam & Kariyer Mimarisi",
-          badge: "Konsept Çalışma",
+          badge: "İnteraktif Mimari Konsept",
           title: "Belediye İstihdam Merkezi",
           clientType: "Belediye İştiraki",
           summary:
@@ -542,7 +558,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "kres-akademi-agi",
           category: "Eğitim & Kurumsal Yönetim",
-          badge: "Konsept Çalışma",
+          badge: "İnteraktif Mimari Konsept",
           title: "Belediye Kreş & Akademi Ağı",
           clientType: "Eğitim Hizmetleri Daire Başkanlığı",
           summary:
@@ -570,7 +586,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "spor-kompleksi-portali",
           category: "Spor Kulüpleri & Tesisler",
-          badge: "Konsept Çalışma",
+          badge: "İnteraktif Mimari Konsept",
           title: "Ulusal Spor Kompleksi Portalı",
           clientType: "Spor Kulübü",
           summary:
@@ -691,6 +707,18 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           answer:
             "Evet. Teslimat sonrasında periyodik Core Web Vitals kontrolleri, içerik güncellemeleri ve yeni modül eklemeleri için kurumsal bakım ve destek hizmeti sağlıyoruz.",
         },
+        {
+          question:
+            ".gov.tr / .edu.tr / .com.tr alan adı ve kaynak kod sahipliği kurumda mı kalıyor?",
+          answer:
+            "Evet. Alan adı DNS yönetimi, kaynak kod deposu ve tüm görsel varlıklar %100 kurumunuzun mülkiyetinde kalır; kapalı bir platforma veya ajansa bağımlılık oluşmaz.",
+        },
+        {
+          question:
+            "Kurumsal sözleşme, faturalandırma ve teslim sonrası devir süreci nasıl işliyor?",
+          answer:
+            "Tüm çalışmalar kapsam, teslim takvimi ve gizlilik hükümlerini içeren kurumsal sözleşme ve resmi fatura ile yürütülür. Teslimatta kurum bilgi işlem ekibine teknik devir dokümantasyonu ve kısa bir aktarım oturumu sunulur.",
+        },
       ],
     },
     closingCta: {
@@ -700,6 +728,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         "Proje kapsamınız, ihale veya teknik değerlendirme talepleriniz için doğrudan ekibimize yazabilirsiniz.",
       primaryCta: "info@normturk.dev",
       secondaryCta: "KVKK Aydınlatma Metni",
+      briefCta: "Kurumsal Föyü Yazdır / PDF",
     },
     legal: {
       pageTitle: "KVKK Aydınlatma Metni",
@@ -751,11 +780,17 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       tagline: "NormTürk: Dijitaldeki nirengi noktanız.",
       location: "Ankara, Türkiye",
       legalLinkLabel: "KVKK Aydınlatma Metni",
+      briefLinkLabel: "Kurumsal Tanıtım Föyü (PDF)",
       copyright: "© 2026 NormTürk. Tüm hakları saklıdır.",
       subline: "Yeni Nesil Kurumsal Web Mimarileri",
     },
   },
   en: {
+    common: {
+      copyEmailLabel: "Copy Email",
+      copiedEmailLabel: "Copied",
+      copyEmailAriaLabel: "Copy info@normturk.dev to clipboard",
+    },
     meta: {
       title: "NormTürk — Next-Generation Digital Standards for Institutions",
       description:
@@ -790,10 +825,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       primaryCtaSubject: "NormT%C3%BCrk%20Enterprise%20Architecture%20Inquiry",
       secondaryCta: "Explore Architecture",
       specs: [
-        { label: "Architecture", value: "Next-Gen Edge" },
-        { label: "Target Score", value: "100 / 100 CWV" },
+        { label: "Sector Focus", value: "Public & Edu" },
+        { label: "Scale Target", value: "Peak Traffic" },
         { label: "Compliance", value: "GDPR & WCAG" },
-        { label: "Attack Surface", value: "Zero Database" },
+        { label: "Delivery", value: "3–5 Weeks" },
       ],
       preview: {
         browserUrl: "careers.municipality.gov",
@@ -1025,8 +1060,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       title: "Selected institutional architectures.",
       subtitle:
         "Reference concept interfaces engineered for high accessibility, zero maintenance burden, and institutional credibility.",
-      detailLinkLabel: "View Case Study",
+      detailLinkLabel: "Explore Case & Demo",
       backToListLabel: "Back to All Case Studies",
+      prevCaseLabel: "Previous Case Study",
+      nextCaseLabel: "Next Case Study",
       problemHeading: "The Challenge",
       solutionHeading: "Architectural Solution",
       architectureHeading: "Key Architectural Decisions",
@@ -1036,7 +1073,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "belediye-istihdam",
           category: "Employment & Career Architecture",
-          badge: "Concept Study",
+          badge: "Interactive Concept Blueprint",
           title: "Municipal Employment Center",
           clientType: "Municipal Affiliate",
           summary:
@@ -1064,7 +1101,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "kres-akademi-agi",
           category: "Education & Institutional Management",
-          badge: "Concept Study",
+          badge: "Interactive Concept Blueprint",
           title: "Municipal Daycare & Academy Network",
           clientType: "Department of Educational Services",
           summary:
@@ -1093,7 +1130,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "spor-kompleksi-portali",
           category: "Sports Clubs & Facilities",
-          badge: "Concept Study",
+          badge: "Interactive Concept Blueprint",
           title: "National Sports Complex Portal",
           clientType: "Sports Club",
           summary:
@@ -1215,6 +1252,18 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           answer:
             "Yes. After launch, we provide ongoing Core Web Vitals monitoring, content updates, and modular feature additions under structured institutional support.",
         },
+        {
+          question:
+            "Do domain (.gov / .edu / .com) and source code ownership remain with our institution?",
+          answer:
+            "Yes. Domain DNS control, the complete source code repository, and all visual assets remain 100% owned by your institution with zero vendor lock-in.",
+        },
+        {
+          question:
+            "How do institutional contracting, invoicing, and handover work?",
+          answer:
+            "All engagements are governed by formal corporate agreements with clear milestones, confidentiality terms, and official invoicing—concluding with full technical handover documentation for your IT team.",
+        },
       ],
     },
     closingCta: {
@@ -1224,6 +1273,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         "Reach out directly to our team for project scoping, technical evaluation, or proposal requests.",
       primaryCta: "info@normturk.dev",
       secondaryCta: "Privacy & KVKK Notice",
+      briefCta: "Print Executive Brief / PDF",
     },
     legal: {
       pageTitle: "Privacy & KVKK Notice",
@@ -1275,6 +1325,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       tagline: "NormTürk: Your digital benchmark.",
       location: "Ankara, Turkey",
       legalLinkLabel: "Privacy & KVKK",
+      briefLinkLabel: "Executive Brief (PDF)",
       copyright: "© 2026 NormTürk. All rights reserved.",
       subline: "Next-Generation Enterprise Web Architectures",
     },

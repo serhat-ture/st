@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`, lastModified, priority: 1.0 },
     { url: `${BASE_URL}/en/`, lastModified, priority: 0.9 },
+    { url: `${BASE_URL}/kurumsal-ozet/`, lastModified, priority: 0.7 },
+    { url: `${BASE_URL}/en/executive-brief/`, lastModified, priority: 0.7 },
     { url: `${BASE_URL}/kvkk/`, lastModified, priority: 0.5 },
     { url: `${BASE_URL}/en/privacy/`, lastModified, priority: 0.5 },
   ];

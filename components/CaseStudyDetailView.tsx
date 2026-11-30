@@ -4,8 +4,10 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { CaseStudyInteractiveDemo } from "@/components/CaseStudyInteractiveDemo";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { DICTIONARY, type CaseStudyCopy, type Locale } from "@/lib/i18n";
 
@@ -23,13 +25,21 @@ export function CaseStudyDetailView({
   slug: string;
 }) {
   const copy = DICTIONARY[locale];
-  const study =
-    copy.caseStudies.items.find((item) => item.slug === slug) ??
-    copy.caseStudies.items[0];
+  const items = copy.caseStudies.items;
+  const currentIndex = Math.max(
+    0,
+    items.findIndex((item) => item.slug === slug)
+  );
+  const study = items[currentIndex] ?? items[0];
+  const prevStudy = items[(currentIndex - 1 + items.length) % items.length];
+  const nextStudy = items[(currentIndex + 1) % items.length];
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const listHref =
     locale === "tr" ? "/#vaka-calismalari" : "/en/#vaka-calismalari";
+  const getCaseHref = (targetSlug: string) =>
+    locale === "tr" ? `/vaka/${targetSlug}` : `/en/case/${targetSlug}`;
   const trHref = `/vaka/${study.slug}`;
   const enHref = `/en/case/${study.slug}`;
 
@@ -58,7 +68,7 @@ export function CaseStudyDetailView({
           </Link>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700">
+            <span className="rounded-full border border-blue-900/15 bg-blue-950/5 px-3 py-1 text-xs font-semibold text-blue-900">
               {study.badge}
             </span>
             <span className="text-xs font-medium text-slate-500">
@@ -84,6 +94,12 @@ export function CaseStudyDetailView({
             />
           </div>
 
+          {/* Live Interactive Reference Demo */}
+          <CaseStudyInteractiveDemo
+            locale={locale}
+            variant={study.previewVariant}
+          />
+
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
             <div className="rounded-3xl border border-slate-200 bg-[#FAFAFA] p-8">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
@@ -103,6 +119,9 @@ export function CaseStudyDetailView({
               </p>
             </div>
           </div>
+
+          {/* 4-Node Technical Delivery Architecture Flow */}
+          <ArchitectureDiagram locale={locale} />
 
           <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
             <div className="rounded-3xl border border-slate-200 bg-white p-8">
@@ -158,6 +177,44 @@ export function CaseStudyDetailView({
               </div>
             </div>
           </div>
+
+          {/* Previous / Next Case Study Navigation */}
+          <nav
+            aria-label={copy.caseStudies.eyebrow}
+            className="mt-14 grid grid-cols-1 gap-4 border-t border-slate-200/80 pt-10 sm:grid-cols-2"
+          >
+            <Link
+              href={getCaseHref(prevStudy.slug)}
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#FAFAFA] p-6 transition-colors hover:border-slate-300 hover:bg-white"
+            >
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                <ArrowLeft
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1"
+                  aria-hidden={true}
+                />
+                <span>{copy.caseStudies.prevCaseLabel}</span>
+              </span>
+              <span className="mt-3 text-base font-semibold tracking-tight text-slate-900 group-hover:text-blue-900">
+                {prevStudy.title}
+              </span>
+            </Link>
+
+            <Link
+              href={getCaseHref(nextStudy.slug)}
+              className="group flex flex-col items-end justify-between rounded-2xl border border-slate-200 bg-[#FAFAFA] p-6 text-right transition-colors hover:border-slate-300 hover:bg-white"
+            >
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                <span>{copy.caseStudies.nextCaseLabel}</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden={true}
+                />
+              </span>
+              <span className="mt-3 text-base font-semibold tracking-tight text-slate-900 group-hover:text-blue-900">
+                {nextStudy.title}
+              </span>
+            </Link>
+          </nav>
         </main>
 
         <SiteFooter locale={locale} inert={isMobileMenuOpen} />
@@ -165,4 +222,3 @@ export function CaseStudyDetailView({
     </MotionConfig>
   );
 }
-

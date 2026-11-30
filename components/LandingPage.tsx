@@ -12,12 +12,12 @@ import {
   CheckCircle2,
   ChevronDown,
   Cpu,
+  FileText,
   Gauge,
   GraduationCap,
   Layers,
   Lock,
   Mail,
-  MapPin,
   Server,
   ShieldCheck,
   Users,
@@ -25,11 +25,16 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
+import { ArchitectureComparison } from "@/components/ArchitectureComparison";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { HeroPreview } from "@/components/HeroPreview";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { MarqueeStrip } from "@/components/MarqueeStrip";
+import { NirengiPattern } from "@/components/NirengiPattern";
+import { ScopeBuilder } from "@/components/ScopeBuilder";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { SolutionsTabs } from "@/components/SolutionsTabs";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import { cn } from "@/lib/utils";
 import {
   DICTIONARY,
@@ -119,6 +124,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
     locale === "tr" ? `/vaka/${slug}` : `/en/case/${slug}`;
 
   const legalHref = locale === "tr" ? "/kvkk" : "/en/privacy";
+  const briefHref = locale === "tr" ? "/kurumsal-ozet" : "/en/executive-brief";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -140,6 +146,10 @@ export function LandingPage({ locale }: { locale: Locale }) {
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-grid-slate-100 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_55%,transparent_100%)]"
+            />
+            <NirengiPattern
+              variant="light"
+              className="absolute inset-0 h-full w-full opacity-75"
             />
             <div
               aria-hidden="true"
@@ -229,7 +239,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
                 </motion.div>
 
                 <div className="lg:col-span-5">
-                  <HeroPreview preview={copy.hero.preview} />
+                  <HeroPreview locale={locale} preview={copy.hero.preview} />
                 </div>
               </div>
             </div>
@@ -273,14 +283,9 @@ export function LandingPage({ locale }: { locale: Locale }) {
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
                 {/* Bento Card 1 */}
-                <motion.article
+                <SpotlightCard
                   variants={sectionRevealVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.15 }}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/90 p-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9)] transition-colors duration-300 hover:border-slate-300 md:col-span-7 md:p-10"
+                  className="md:col-span-7"
                 >
                   <div
                     aria-hidden="true"
@@ -320,19 +325,14 @@ export function LandingPage({ locale }: { locale: Locale }) {
                       </div>
                     ))}
                   </div>
-                </motion.article>
+                </SpotlightCard>
 
                 {/* Bento Card 2 */}
-                <motion.article
+                <SpotlightCard
                   variants={sectionRevealVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.15 }}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/90 p-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9)] transition-colors duration-300 hover:border-slate-300 md:col-span-5 md:p-10"
+                  className="md:col-span-5"
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="relative flex items-start justify-between gap-4">
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-xs">
                       <Briefcase className="h-5 w-5" aria-hidden={true} />
                     </div>
@@ -341,7 +341,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
                     </span>
                   </div>
 
-                  <div className="mt-8">
+                  <div className="relative mt-8">
                     <h3 className="text-2xl font-semibold tracking-tight text-slate-900">
                       {copy.services.card2.title}
                     </h3>
@@ -350,7 +350,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
                     </p>
                   </div>
 
-                  <div className="mt-8 space-y-2.5 rounded-2xl border border-slate-200/80 bg-white p-4">
+                  <div className="relative mt-8 space-y-2.5 rounded-2xl border border-slate-200/80 bg-white p-4">
                     {copy.services.card2.features.map((feature) => (
                       <div
                         key={feature}
@@ -364,19 +364,14 @@ export function LandingPage({ locale }: { locale: Locale }) {
                       </div>
                     ))}
                   </div>
-                </motion.article>
+                </SpotlightCard>
 
                 {/* Bento Card 3 */}
-                <motion.article
+                <SpotlightCard
                   variants={sectionRevealVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.15 }}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/90 p-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9)] transition-colors duration-300 hover:border-slate-300 md:col-span-5 md:p-10"
+                  className="md:col-span-5"
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="relative flex items-start justify-between gap-4">
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-xs">
                       <GraduationCap className="h-5 w-5" aria-hidden={true} />
                     </div>
@@ -385,7 +380,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
                     </span>
                   </div>
 
-                  <div className="mt-8">
+                  <div className="relative mt-8">
                     <h3 className="text-2xl font-semibold tracking-tight text-slate-900">
                       {copy.services.card3.title}
                     </h3>
@@ -394,7 +389,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
                     </p>
                   </div>
 
-                  <div className="mt-8 flex flex-wrap gap-2">
+                  <div className="relative mt-8 flex flex-wrap gap-2">
                     {copy.services.card3.tags.map((tag) => (
                       <span
                         key={tag}
@@ -404,17 +399,12 @@ export function LandingPage({ locale }: { locale: Locale }) {
                       </span>
                     ))}
                   </div>
-                </motion.article>
+                </SpotlightCard>
 
                 {/* Bento Card 4 */}
-                <motion.article
+                <SpotlightCard
                   variants={sectionRevealVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.15 }}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-slate-50/90 p-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9)] transition-colors duration-300 hover:border-slate-300 md:col-span-7 md:p-10"
+                  className="md:col-span-7"
                 >
                   <div
                     aria-hidden="true"
@@ -456,7 +446,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
                       </div>
                     ))}
                   </div>
-                </motion.article>
+                </SpotlightCard>
               </div>
             </div>
           </section>
@@ -714,9 +704,13 @@ export function LandingPage({ locale }: { locale: Locale }) {
           {/* ============================================================== */}
           <section
             id="hakkimizda"
-            className="scroll-mt-20 border-y border-slate-200/80 bg-[#FAFAFA] py-24 md:py-32"
+            className="relative scroll-mt-20 overflow-hidden border-y border-slate-200/80 bg-[#FAFAFA] py-24 md:py-32"
           >
-            <div className="mx-auto max-w-7xl px-6 md:px-10">
+            <NirengiPattern
+              variant="light"
+              className="absolute inset-0 h-full w-full opacity-60"
+            />
+            <div className="relative mx-auto max-w-7xl px-6 md:px-10">
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <motion.div
                   variants={sectionRevealVariants}
@@ -780,7 +774,12 @@ export function LandingPage({ locale }: { locale: Locale }) {
           </section>
 
           {/* ============================================================== */}
-          {/* 9. TEKNOLOJİ YIĞINI / TECHNOLOGY STACK                         */}
+          {/* 9. MİMARİ KARŞILAŞTIRMA / LEGACY CMS VS NORMTÜRK               */}
+          {/* ============================================================== */}
+          <ArchitectureComparison locale={locale} />
+
+          {/* ============================================================== */}
+          {/* 10. TEKNOLOJİ YIĞINI / TECHNOLOGY STACK                        */}
           {/* ============================================================== */}
           <section className="bg-white py-20 md:py-28">
             <div className="mx-auto max-w-7xl px-6 md:px-10">
@@ -876,6 +875,10 @@ export function LandingPage({ locale }: { locale: Locale }) {
           <section className="bg-white py-20 md:py-24">
             <div className="mx-auto max-w-7xl px-6 md:px-10">
               <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 p-10 text-white md:p-16">
+                <NirengiPattern
+                  variant="dark"
+                  className="absolute inset-0 h-full w-full opacity-80"
+                />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-blue-800/20 blur-3xl"
@@ -912,18 +915,41 @@ export function LandingPage({ locale }: { locale: Locale }) {
                       </Button>
                     </MagneticWrapper>
 
+                    <CopyEmailButton
+                      locale={locale}
+                      variant="dark"
+                      className="h-12 px-5 text-sm"
+                    />
+
                     <Button
                       asChild
                       variant="outline"
                       size="lg"
-                      className="h-12 rounded-xl border-slate-700 bg-slate-900/70 px-6 text-sm font-medium text-slate-200 hover:border-slate-600 hover:bg-slate-900 hover:text-white"
+                      className="h-12 rounded-xl border-slate-700 bg-slate-900/70 px-5 text-sm font-medium text-slate-200 hover:border-slate-600 hover:bg-slate-900 hover:text-white"
+                    >
+                      <Link href={briefHref}>
+                        <FileText className="h-4 w-4" aria-hidden={true} />
+                        <span>{copy.closingCta.briefCta}</span>
+                      </Link>
+                    </Button>
+
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="lg"
+                      className="h-12 rounded-xl border-slate-700 bg-slate-900/70 px-5 text-sm font-medium text-slate-200 hover:border-slate-600 hover:bg-slate-900 hover:text-white"
                     >
                       <Link href={legalHref}>
-                        <MapPin className="h-4 w-4" aria-hidden={true} />
+                        <ShieldCheck className="h-4 w-4" aria-hidden={true} />
                         <span>{copy.closingCta.secondaryCta}</span>
                       </Link>
                     </Button>
                   </div>
+                </div>
+
+                {/* Client-side GDPR/KVKK-safe quick scope builder */}
+                <div className="relative">
+                  <ScopeBuilder locale={locale} />
                 </div>
               </div>
             </div>

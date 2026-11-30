@@ -22,7 +22,7 @@ export function buildPageMetadata({
   const canonicalUrl = `${BASE_URL}${currentPath}`;
 
   return {
-    title,
+    title: title.includes("NormTürk") ? { absolute: title } : title,
     description,
     alternates: {
       canonical: canonicalUrl,

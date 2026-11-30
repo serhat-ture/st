@@ -2,9 +2,15 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+} from "framer-motion";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { DICTIONARY, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -89,9 +95,12 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const copy = DICTIONARY[locale];
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
   const topSentinelRef = useRef<HTMLDivElement | null>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileDrawerRef = useRef<HTMLDivElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -109,6 +118,34 @@ export function SiteHeader({
     observer.observe(sentinel);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (isSubpage) return;
+
+    const sectionIds = copy.header.navItems.map((item) =>
+      item.href.replace(/^#/, "")
+    );
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSection(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.2, 0.5] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [isSubpage, copy.header.navItems]);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -199,8 +236,9 @@ export function SiteHeader({
             aria-label={copy.header.navLabel}
             className="hidden items-center gap-7 lg:gap-9 md:flex"
           >
-            {copy.header.navItems.map((item) =>
-              isSubpage ? (
+            {copy.header.navItems.map((item) => {
+              const isActive = !isSubpage && activeSection === item.href;
+              return isSubpage ? (
                 <Link
                   key={item.href}
                   href={resolveHref(item.href)}
@@ -216,16 +254,27 @@ export function SiteHeader({
                 <a
                   key={item.href}
                   href={item.href}
-                  className="group relative py-1 text-sm font-medium text-slate-500 transition-colors duration-200 hover:text-slate-900 focus:outline-none focus-visible:text-slate-900"
+                  aria-current={isActive ? "location" : undefined}
+                  className={cn(
+                    "group relative py-1 text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:text-slate-900",
+                    isActive
+                      ? "text-slate-900"
+                      : "text-slate-500 hover:text-slate-900"
+                  )}
                 >
                   <span>{item.label}</span>
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                    className={cn(
+                      "absolute inset-x-0 bottom-0 h-px origin-left bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      isActive
+                        ? "scale-x-100"
+                        : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                    )}
                   />
                 </a>
-              )
-            )}
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -276,6 +325,13 @@ export function SiteHeader({
             </button>
           </div>
         </div>
+        {!isSubpage && !prefersReducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: scrollYProgress }}
+            className="h-px w-full origin-left bg-gradient-to-r from-slate-900 via-blue-800 to-blue-600"
+          />
+        )}
       </header>
 
       <AnimatePresence>
@@ -309,8 +365,9 @@ export function SiteHeader({
                 aria-label={copy.header.mobileNavLabel}
                 className="flex flex-col"
               >
-                {copy.header.navItems.map((item) =>
-                  isSubpage ? (
+                {copy.header.navItems.map((item) => {
+                  const isActive = !isSubpage && activeSection === item.href;
+                  return isSubpage ? (
                     <Link
                       key={item.href}
                       href={resolveHref(item.href)}
@@ -327,17 +384,24 @@ export function SiteHeader({
                     <a
                       key={item.href}
                       href={item.href}
+                      aria-current={isActive ? "location" : undefined}
                       onClick={() => closeMobileMenu(false)}
-                      className="flex items-center justify-between border-b border-slate-100 py-4 text-base font-medium text-slate-800 transition-colors hover:text-blue-900"
+                      className={cn(
+                        "flex items-center justify-between border-b border-slate-100 py-4 text-base font-medium transition-colors hover:text-blue-900",
+                        isActive ? "text-blue-900 font-semibold" : "text-slate-800"
+                      )}
                     >
                       <span>{item.label}</span>
                       <ArrowRight
-                        className="h-4 w-4 text-slate-400"
+                        className={cn(
+                          "h-4 w-4",
+                          isActive ? "text-blue-900" : "text-slate-400"
+                        )}
                         aria-hidden={true}
                       />
                     </a>
-                  )
-                )}
+                  );
+                })}
               </nav>
               <div className="mt-6 flex items-center justify-between gap-3">
                 <LanguageSwitcher
@@ -379,6 +443,7 @@ export function SiteFooter({
 }) {
   const copy = DICTIONARY[locale];
   const legalHref = locale === "tr" ? "/kvkk" : "/en/privacy";
+  const briefHref = locale === "tr" ? "/kurumsal-ozet" : "/en/executive-brief";
 
   return (
     <footer
@@ -398,23 +463,37 @@ export function SiteFooter({
           </div>
 
           <div className="flex flex-col gap-4 text-sm">
-            <a
-              href="mailto:info@normturk.dev"
-              className="inline-flex items-center gap-2.5 font-medium text-white transition-colors hover:text-blue-300"
-            >
-              <Mail className="h-4 w-4 text-slate-400" aria-hidden={true} />
-              <span>info@normturk.dev</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="mailto:info@normturk.dev"
+                className="inline-flex items-center gap-2.5 font-medium text-white transition-colors hover:text-blue-300"
+              >
+                <Mail className="h-4 w-4 text-slate-400" aria-hidden={true} />
+                <span>info@normturk.dev</span>
+              </a>
+              <CopyEmailButton locale={locale} variant="dark" />
+            </div>
             <div className="inline-flex items-center gap-2.5 text-slate-400">
               <MapPin className="h-4 w-4 text-slate-500" aria-hidden={true} />
               <span>{copy.footer.location}</span>
             </div>
-            <Link
-              href={legalHref}
-              className="text-xs font-medium text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
-            >
-              {copy.footer.legalLinkLabel}
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href={briefHref}
+                className="text-xs font-medium text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                {copy.footer.briefLinkLabel}
+              </Link>
+              <span aria-hidden="true" className="text-slate-700">
+                ·
+              </span>
+              <Link
+                href={legalHref}
+                className="text-xs font-medium text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                {copy.footer.legalLinkLabel}
+              </Link>
+            </div>
           </div>
         </div>
 
