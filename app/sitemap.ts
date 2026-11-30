@@ -1,0 +1,27 @@
+import type { MetadataRoute } from "next";
+import { DICTIONARY } from "@/lib/i18n";
+
+export const dynamic = "force-static";
+
+const BASE_URL = "https://serhat-ture.github.io/st";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date("2026-11-30");
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/`, lastModified, priority: 1.0 },
+    { url: `${BASE_URL}/en/`, lastModified, priority: 0.9 },
+    { url: `${BASE_URL}/kvkk/`, lastModified, priority: 0.5 },
+    { url: `${BASE_URL}/en/privacy/`, lastModified, priority: 0.5 },
+  ];
+
+  const caseRoutes: MetadataRoute.Sitemap = DICTIONARY.tr.caseStudies.items.flatMap(
+    (item) => [
+      { url: `${BASE_URL}/vaka/${item.slug}/`, lastModified, priority: 0.8 },
+      { url: `${BASE_URL}/en/case/${item.slug}/`, lastModified, priority: 0.8 },
+    ]
+  );
+
+  return [...staticRoutes, ...caseRoutes];
+}
+

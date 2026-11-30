@@ -1,45 +1,43 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useMotionValue,
-  useSpring,
-  type Variants,
-} from "framer-motion";
+import { MotionConfig, motion, type Variants } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
   Building2,
   CheckCircle2,
+  ChevronDown,
+  Cpu,
   Gauge,
   GraduationCap,
+  Layers,
   Lock,
   Mail,
   MapPin,
-  Menu,
   Server,
   ShieldCheck,
-  X,
+  Users,
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnimatedCounter } from "@/components/AnimatedCounter";
+import { HeroPreview } from "@/components/HeroPreview";
+import { MagneticWrapper } from "@/components/MagneticWrapper";
+import { MarqueeStrip } from "@/components/MarqueeStrip";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SolutionsTabs } from "@/components/SolutionsTabs";
 import { cn } from "@/lib/utils";
 import {
   DICTIONARY,
   type CaseStudyCopy,
   type Locale,
+  type TeamPillarCopy,
   type TrustStandardCopy,
 } from "@/lib/i18n";
-
-/* -------------------------------------------------------------------------- */
-/*                                Motion Curves                               */
-/* -------------------------------------------------------------------------- */
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -98,117 +96,14 @@ const TRUST_ICONS: Record<
   speed: Zap,
 };
 
-/* -------------------------------------------------------------------------- */
-/*                             Language Switcher                              */
-/* -------------------------------------------------------------------------- */
-
-function LanguageSwitcher({
-  locale,
-  label,
-  onSelect,
-  className,
-}: {
-  locale: Locale;
-  label: string;
-  onSelect?: () => void;
-  className?: string;
-}) {
-  return (
-    <nav
-      aria-label={label}
-      className={cn(
-        "inline-flex items-center rounded-xl border border-slate-200/90 bg-white/85 p-0.5 text-xs font-medium backdrop-blur-sm",
-        className
-      )}
-    >
-      <Link
-        href="/"
-        lang="tr"
-        hrefLang="tr"
-        aria-label="TR — Türkçe"
-        aria-current={locale === "tr" ? "page" : undefined}
-        onClick={onSelect}
-        className={cn(
-          "inline-flex min-h-8 items-center justify-center rounded-[10px] px-2.5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900",
-          locale === "tr"
-            ? "bg-slate-900 text-white"
-            : "text-slate-500 hover:text-slate-900"
-        )}
-      >
-        TR
-      </Link>
-      <Link
-        href="/en"
-        lang="en"
-        hrefLang="en"
-        aria-label="EN — English"
-        aria-current={locale === "en" ? "page" : undefined}
-        onClick={onSelect}
-        className={cn(
-          "inline-flex min-h-8 items-center justify-center rounded-[10px] px-2.5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900",
-          locale === "en"
-            ? "bg-slate-900 text-white"
-            : "text-slate-500 hover:text-slate-900"
-        )}
-      >
-        EN
-      </Link>
-    </nav>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*                              Magnetic Wrapper                              */
-/* -------------------------------------------------------------------------- */
-
-interface MagneticWrapperProps {
-  children: React.ReactNode;
-  className?: string;
-  strength?: number;
-}
-
-function MagneticWrapper({
-  children,
-  className,
-  strength = 0.22,
-}: MagneticWrapperProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const springX = useSpring(x, { stiffness: 320, damping: 24, mass: 0.4 });
-  const springY = useSpring(y, { stiffness: 320, damping: 24, mass: 0.4 });
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse" || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const offsetX = (event.clientX - (rect.left + rect.width / 2)) * strength;
-    const offsetY = (event.clientY - (rect.top + rect.height / 2)) * strength;
-    x.set(offsetX);
-    y.set(offsetY);
-  };
-
-  const handlePointerLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      style={{ x: springX, y: springY }}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className={cn("inline-block", className)}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*                       Case Study Editorial Photography                     */
-/* -------------------------------------------------------------------------- */
+const TEAM_ICONS: Record<
+  TeamPillarCopy["id"],
+  React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+> = {
+  architecture: Cpu,
+  ux: Layers,
+  security: ShieldCheck,
+};
 
 const CASE_STUDY_IMAGES: Record<CaseStudyCopy["previewVariant"], string> = {
   employment: "/st/images/case-employment.webp",
@@ -216,91 +111,14 @@ const CASE_STUDY_IMAGES: Record<CaseStudyCopy["previewVariant"], string> = {
   sports: "/st/images/case-sports.webp",
 };
 
-function CaseStudyVisual({
-  variant,
-  ariaLabel,
-}: {
-  variant: CaseStudyCopy["previewVariant"];
-  ariaLabel: string;
-}) {
-  return (
-    <Image
-      src={CASE_STUDY_IMAGES[variant]}
-      alt={ariaLabel}
-      width={960}
-      height={720}
-      loading="lazy"
-      className="h-full w-full object-cover"
-    />
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*                                Landing Page                                */
-/* -------------------------------------------------------------------------- */
-
 export function LandingPage({ locale }: { locale: Locale }) {
   const copy = DICTIONARY[locale];
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const topSentinelRef = useRef<HTMLDivElement | null>(null);
-  const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
-  const mobileDrawerRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+  const getCaseHref = (slug: string) =>
+    locale === "tr" ? `/vaka/${slug}` : `/en/case/${slug}`;
 
-  useEffect(() => {
-    const sentinel = topSentinelRef.current;
-    if (!sentinel) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsScrolled(!entry.isIntersecting);
-      },
-      { threshold: 0 }
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!isMobileMenuOpen) return;
-
-    mobileDrawerRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsMobileMenuOpen(false);
-        mobileMenuButtonRef.current?.focus();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isMobileMenuOpen]);
-
-  const handleScrollTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    setIsMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    if (window.location.hash) {
-      window.history.replaceState(
-        null,
-        "",
-        window.location.pathname + window.location.search
-      );
-    }
-  };
-
-  const closeMobileMenu = (restoreFocus = false) => {
-    setIsMobileMenuOpen(false);
-    if (restoreFocus) {
-      mobileMenuButtonRef.current?.focus();
-    }
-  };
+  const legalHref = locale === "tr" ? "/kvkk" : "/en/privacy";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -308,181 +126,15 @@ export function LandingPage({ locale }: { locale: Locale }) {
         id="top"
         className="relative min-h-screen bg-white text-slate-900 selection:bg-slate-900 selection:text-white"
       >
-        {/* Top sentinel for zero-overhead sticky header detection */}
-        <div
-          ref={topSentinelRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 h-6 w-full"
+        <SiteHeader
+          locale={locale}
+          isMobileMenuOpen={isMobileMenuOpen}
+          setIsMobileMenuOpen={setIsMobileMenuOpen}
         />
-
-        {/* ================================================================ */}
-        {/* 1. GLASSMORPHIC NAVIGATION HEADER                                */}
-        {/* ================================================================ */}
-        <header
-          className={cn(
-            "sticky top-0 z-50 w-full transition-colors duration-300",
-            isScrolled || isMobileMenuOpen
-              ? "border-b border-slate-200/60 bg-white/80 backdrop-blur-md shadow-[0_1px_24px_-12px_rgba(15,23,42,0.12)]"
-              : "border-b border-transparent bg-transparent"
-          )}
-        >
-          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-20 md:px-10">
-            <a
-              href="#top"
-              onClick={handleScrollTop}
-              className="group inline-flex items-baseline gap-0.5 rounded-sm text-xl font-semibold tracking-tighter text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-4"
-            >
-              <span>Norm</span>
-              <span className="font-bold text-slate-900">Türk</span>
-              <span
-                aria-hidden="true"
-                className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-900 transition-transform duration-300 group-hover:scale-125"
-              />
-            </a>
-
-            <nav
-              aria-label={copy.header.navLabel}
-              className="hidden items-center gap-9 md:flex"
-            >
-              {copy.header.navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="group relative py-1 text-sm font-medium text-slate-500 transition-colors duration-200 hover:text-slate-900 focus:outline-none focus-visible:text-slate-900"
-                >
-                  <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
-                  />
-                </a>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-2.5">
-              <LanguageSwitcher
-                locale={locale}
-                label={copy.header.languageNavLabel}
-              />
-
-              <MagneticWrapper className="hidden sm:inline-block">
-                <Button
-                  asChild
-                  size="sm"
-                  className="relative h-10 rounded-xl border border-slate-800/80 bg-slate-900 px-5 text-sm font-medium text-white shadow-[0_0_24px_-6px_rgba(30,58,138,0.45)] transition-all duration-300 hover:bg-slate-800 hover:shadow-[0_0_32px_-4px_rgba(30,58,138,0.65)]"
-                >
-                  <a
-                    href="mailto:info@normturk.dev"
-                    className="inline-flex items-center gap-2"
-                  >
-                    <span>{copy.header.ctaLabel}</span>
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 opacity-80"
-                      aria-hidden={true}
-                    />
-                  </a>
-                </Button>
-              </MagneticWrapper>
-
-              <button
-                ref={mobileMenuButtonRef}
-                type="button"
-                aria-label={
-                  isMobileMenuOpen
-                    ? copy.header.closeMenuLabel
-                    : copy.header.openMenuLabel
-                }
-                aria-expanded={isMobileMenuOpen}
-                aria-controls="mobile-nav-drawer"
-                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/90 text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 md:hidden"
-              >
-                {isMobileMenuOpen ? (
-                  <X className="h-5 w-5" aria-hidden={true} />
-                ) : (
-                  <Menu className="h-5 w-5" aria-hidden={true} />
-                )}
-              </button>
-            </div>
-          </div>
-        </header>
-
-        {/* Accessible Mobile Navigation Drawer */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <>
-              <motion.div
-                key="mobile-backdrop"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-                onClick={() => closeMobileMenu(true)}
-                aria-hidden="true"
-                className="fixed inset-0 top-16 z-40 bg-slate-950/25 backdrop-blur-xs md:hidden"
-              />
-              <motion.div
-                key="mobile-drawer"
-                id="mobile-nav-drawer"
-                ref={mobileDrawerRef}
-                tabIndex={-1}
-                role="dialog"
-                aria-modal="true"
-                aria-label={copy.header.mobileDialogLabel}
-                initial={{ opacity: 0, y: -12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                className="fixed inset-x-0 top-16 z-50 border-b border-slate-200 bg-white/95 px-6 pb-8 pt-4 shadow-xl backdrop-blur-md focus:outline-none md:hidden"
-              >
-                <nav
-                  aria-label={copy.header.mobileNavLabel}
-                  className="flex flex-col"
-                >
-                  {copy.header.navItems.map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => closeMobileMenu(false)}
-                      className="flex items-center justify-between border-b border-slate-100 py-4 text-base font-medium text-slate-800 transition-colors hover:text-blue-900"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowRight
-                        className="h-4 w-4 text-slate-400"
-                        aria-hidden={true}
-                      />
-                    </a>
-                  ))}
-                </nav>
-                <div className="mt-6 flex items-center justify-between gap-3">
-                  <LanguageSwitcher
-                    locale={locale}
-                    label={copy.header.languageNavLabel}
-                    onSelect={() => closeMobileMenu(false)}
-                  />
-                  <Button
-                    asChild
-                    size="lg"
-                    className="h-12 flex-1 rounded-xl bg-slate-900 text-sm font-medium text-white hover:bg-slate-800"
-                  >
-                    <a
-                      href="mailto:info@normturk.dev"
-                      onClick={() => closeMobileMenu(false)}
-                      className="inline-flex items-center justify-center gap-2"
-                    >
-                      <span>{copy.header.ctaLabel}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden={true} />
-                    </a>
-                  </Button>
-                </div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
 
         <main inert={isMobileMenuOpen || undefined}>
           {/* ============================================================== */}
-          {/* 2. HERO SECTION                                                */}
+          {/* 1. HERO SECTION                                                */}
           {/* ============================================================== */}
           <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
             <div
@@ -494,88 +146,102 @@ export function LandingPage({ locale }: { locale: Locale }) {
               className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-gradient-to-b from-blue-900/[0.07] via-slate-400/[0.06] to-transparent blur-3xl"
             />
 
-            <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-20 md:px-10 md:pb-36 md:pt-28">
-              <motion.div
-                variants={heroContainerVariants}
-                initial="hidden"
-                animate="visible"
-                className="max-w-5xl"
-              >
+            <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
+              <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
                 <motion.div
-                  variants={heroItemVariants}
-                  className="mb-8 inline-flex"
+                  variants={heroContainerVariants}
+                  initial="hidden"
+                  animate="visible"
+                  className="lg:col-span-7"
                 >
-                  <span className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/90 px-4 py-1.5 text-xs font-medium tracking-wide text-slate-600 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9)] backdrop-blur-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-900" />
-                    {copy.hero.eyebrow}
-                  </span>
-                </motion.div>
+                  <motion.div
+                    variants={heroItemVariants}
+                    className="mb-7 inline-flex"
+                  >
+                    <span className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/90 px-4 py-1.5 text-xs font-medium tracking-wide text-slate-600 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9)] backdrop-blur-sm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-blue-900" />
+                      {copy.hero.eyebrow}
+                    </span>
+                  </motion.div>
 
-                <motion.h1
-                  variants={heroHeadlineVariants}
-                  className="text-5xl font-semibold leading-[1.03] tracking-tighter text-slate-900 sm:text-6xl md:text-8xl"
-                >
-                  {copy.hero.headlineStart}{" "}
-                  <span className="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 bg-clip-text text-transparent">
-                    {copy.hero.headlineAccent}
-                  </span>
-                </motion.h1>
+                  <motion.h1
+                    variants={heroHeadlineVariants}
+                    className="text-4xl font-semibold leading-[1.04] tracking-tighter text-slate-900 sm:text-5xl md:text-6xl xl:text-7xl"
+                  >
+                    {copy.hero.headlineStart}{" "}
+                    <span className="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 bg-clip-text text-transparent">
+                      {copy.hero.headlineAccent}
+                    </span>
+                  </motion.h1>
 
-                <motion.p
-                  variants={heroItemVariants}
-                  className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-500 md:text-xl"
-                >
-                  {copy.hero.subtitle}
-                </motion.p>
+                  <motion.p
+                    variants={heroItemVariants}
+                    className="mt-7 max-w-xl text-base leading-relaxed text-slate-500 md:text-lg"
+                  >
+                    {copy.hero.subtitle}
+                  </motion.p>
 
-                <motion.div
-                  variants={heroItemVariants}
-                  className="mt-11 flex flex-wrap items-center gap-4"
-                >
-                  <MagneticWrapper>
+                  <motion.div
+                    variants={heroItemVariants}
+                    className="mt-9 flex flex-wrap items-center gap-4"
+                  >
+                    <MagneticWrapper>
+                      <Button
+                        asChild
+                        size="lg"
+                        className="h-12 rounded-xl bg-slate-900 px-7 text-sm font-medium text-white shadow-[0_12px_30px_-10px_rgba(15,23,42,0.45)] transition-all duration-300 hover:bg-slate-800"
+                      >
+                        <a
+                          href={`mailto:info@normturk.dev?subject=${copy.hero.primaryCtaSubject}`}
+                          className="inline-flex items-center gap-2.5"
+                        >
+                          <span>{copy.hero.primaryCta}</span>
+                          <ArrowRight className="h-4 w-4" aria-hidden={true} />
+                        </a>
+                      </Button>
+                    </MagneticWrapper>
+
                     <Button
                       asChild
+                      variant="outline"
                       size="lg"
-                      className="h-12 rounded-xl bg-slate-900 px-7 text-sm font-medium text-white shadow-[0_12px_30px_-10px_rgba(15,23,42,0.45)] transition-all duration-300 hover:bg-slate-800"
+                      className="h-12 rounded-xl border-slate-200 bg-white/80 px-7 text-sm font-medium text-slate-700 backdrop-blur-sm transition-colors duration-200 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
                     >
-                      <a
-                        href={`mailto:info@normturk.dev?subject=${copy.hero.primaryCtaSubject}`}
-                        className="inline-flex items-center gap-2.5"
-                      >
-                        <span>{copy.hero.primaryCta}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden={true} />
-                      </a>
+                      <a href="#hizmetler">{copy.hero.secondaryCta}</a>
                     </Button>
-                  </MagneticWrapper>
+                  </motion.div>
 
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="h-12 rounded-xl border-slate-200 bg-white/80 px-7 text-sm font-medium text-slate-700 backdrop-blur-sm transition-colors duration-200 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+                  <motion.div
+                    variants={heroItemVariants}
+                    className="mt-12 grid grid-cols-2 gap-5 border-t border-slate-200/80 pt-7 sm:grid-cols-4"
                   >
-                    <a href="#hizmetler">{copy.hero.secondaryCta}</a>
-                  </Button>
+                    {copy.hero.specs.map((spec) => (
+                      <div key={spec.label} className="space-y-1">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                          {spec.label}
+                        </p>
+                        <p className="text-sm font-semibold tracking-tight text-slate-900">
+                          {spec.value}
+                        </p>
+                      </div>
+                    ))}
+                  </motion.div>
                 </motion.div>
 
-                <motion.div
-                  variants={heroItemVariants}
-                  className="mt-16 grid grid-cols-2 gap-6 border-t border-slate-200/80 pt-8 sm:grid-cols-4 md:mt-20"
-                >
-                  {copy.hero.specs.map((spec) => (
-                    <div key={spec.label} className="space-y-1">
-                      <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
-                        {spec.label}
-                      </p>
-                      <p className="text-sm font-semibold tracking-tight text-slate-900 md:text-base">
-                        {spec.value}
-                      </p>
-                    </div>
-                  ))}
-                </motion.div>
-              </motion.div>
+                <div className="lg:col-span-5">
+                  <HeroPreview preview={copy.hero.preview} />
+                </div>
+              </div>
             </div>
           </section>
+
+          {/* ============================================================== */}
+          {/* 2. INSTITUTION TYPE MARQUEE STRIP                              */}
+          {/* ============================================================== */}
+          <MarqueeStrip
+            label={copy.institutionStrip.label}
+            items={copy.institutionStrip.items}
+          />
 
           {/* ============================================================== */}
           {/* 3. HİZMETLER / SERVICES — BENTO GRID                           */}
@@ -796,11 +462,16 @@ export function LandingPage({ locale }: { locale: Locale }) {
           </section>
 
           {/* ============================================================== */}
-          {/* 4. TEKNOLOJİK GÜVEN VE STANDARTLAR                             */}
+          {/* 4. SOLUTIONS BY INSTITUTION TYPE (TABBED)                      */}
+          {/* ============================================================== */}
+          <SolutionsTabs solutions={copy.solutions} />
+
+          {/* ============================================================== */}
+          {/* 5. TEKNOLOJİK GÜVEN VE STANDARTLAR (ANIMATED COUNTERS)         */}
           {/* ============================================================== */}
           <section
             id="standartlar"
-            className="scroll-mt-20 border-y border-slate-200/80 bg-[#FAFAFA] py-20 md:py-28"
+            className="scroll-mt-20 border-y border-slate-200/80 bg-white py-20 md:py-28"
           >
             <div className="mx-auto max-w-7xl px-6 md:px-10">
               <motion.div
@@ -818,7 +489,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
                 </h2>
               </motion.div>
 
-              <div className="grid grid-cols-1 divide-y divide-slate-200/80 rounded-3xl border border-slate-200/90 bg-white md:grid-cols-4 md:divide-x md:divide-y-0">
+              <div className="grid grid-cols-1 divide-y divide-slate-200/80 rounded-3xl border border-slate-200/90 bg-[#FAFAFA] md:grid-cols-4 md:divide-x md:divide-y-0">
                 {copy.standards.items.map((standard) => {
                   const Icon = TRUST_ICONS[standard.id];
                   return (
@@ -831,13 +502,18 @@ export function LandingPage({ locale }: { locale: Locale }) {
                       className="flex flex-col justify-between p-8"
                     >
                       <div>
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2">
                           <Icon
                             className="h-5 w-5 text-slate-400"
                             aria-hidden={true}
                           />
                           <span className="text-xs font-semibold tracking-tight text-blue-900">
-                            {standard.metric}
+                            <AnimatedCounter
+                              target={standard.metricNumber}
+                              decimals={standard.metricDecimals}
+                              prefix={standard.metricPrefix}
+                              suffix={standard.metricSuffix}
+                            />
                           </span>
                         </div>
                         <h3 className="mt-6 text-lg font-semibold tracking-tight text-slate-900">
@@ -855,7 +531,67 @@ export function LandingPage({ locale }: { locale: Locale }) {
           </section>
 
           {/* ============================================================== */}
-          {/* 5. VAKA ÇALIŞMALARI / CASE STUDIES                             */}
+          {/* 6. ÇALIŞMA SÜRECİ / DELIVERY PROCESS TIMELINE                  */}
+          {/* ============================================================== */}
+          <section
+            id="surec"
+            className="scroll-mt-20 border-b border-slate-200/80 bg-[#FAFAFA] py-24 md:py-32"
+          >
+            <div className="mx-auto max-w-7xl px-6 md:px-10">
+              <motion.div
+                variants={sectionRevealVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+              >
+                <div className="max-w-2xl">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-900">
+                    {copy.process.eyebrow}
+                  </p>
+                  <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 md:text-5xl">
+                    {copy.process.title}
+                  </h2>
+                </div>
+                <p className="max-w-md text-base leading-relaxed text-slate-500">
+                  {copy.process.subtitle}
+                </p>
+              </motion.div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
+                {copy.process.steps.map((item) => (
+                  <motion.div
+                    key={item.step}
+                    variants={sectionRevealVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.15 }}
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9)]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs font-semibold text-blue-900">
+                          {item.step}
+                        </span>
+                        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">
+                          {item.duration}
+                        </span>
+                      </div>
+                      <h3 className="mt-5 text-base font-semibold tracking-tight text-slate-900">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-500">
+                        {item.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ============================================================== */}
+          {/* 7. VAKA ÇALIŞMALARI / CASE STUDIES                             */}
           {/* ============================================================== */}
           <section
             id="vaka-calismalari"
@@ -885,105 +621,317 @@ export function LandingPage({ locale }: { locale: Locale }) {
               <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
                 {copy.caseStudies.items.map((study) => (
                   <motion.article
-                    key={study.id}
+                    key={study.slug}
                     variants={sectionRevealVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.15 }}
-                    className="group flex flex-col"
+                    className="group flex flex-col justify-between"
                   >
-                    <div
-                      tabIndex={0}
-                      className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-4"
-                    >
-                      <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-focus-within:scale-105">
-                        <CaseStudyVisual
-                          variant={study.previewVariant}
-                          ariaLabel={study.ariaLabel}
-                        />
-                      </div>
-
-                      <div
-                        className={cn(
-                          "absolute inset-0 flex flex-col justify-end bg-gradient-to-t p-6 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-focus-within:opacity-100",
-                          study.scrimClass
-                        )}
+                    <div>
+                      <Link
+                        href={getCaseHref(study.slug)}
+                        className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-4"
                       >
-                        <span className="translate-y-2 text-[11px] font-medium uppercase tracking-widest text-slate-300 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-within:translate-y-0">
-                          {study.clientType}
+                        <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-focus-within:scale-105">
+                          <Image
+                            src={CASE_STUDY_IMAGES[study.previewVariant]}
+                            alt={study.ariaLabel}
+                            width={960}
+                            height={720}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+
+                        {/* Concept Study Badge */}
+                        <span className="absolute left-3.5 top-3.5 rounded-full border border-white/25 bg-slate-950/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                          {study.badge}
                         </span>
-                        <h3 className="mt-1 translate-y-3 text-xl font-semibold tracking-tight text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-within:translate-y-0">
-                          {study.title}
-                        </h3>
+
+                        <div
+                          className={cn(
+                            "absolute inset-0 flex flex-col justify-end bg-gradient-to-t p-6 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-focus-within:opacity-100",
+                            study.scrimClass
+                          )}
+                        >
+                          <span className="translate-y-2 text-[11px] font-medium uppercase tracking-widest text-slate-300 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-within:translate-y-0">
+                            {study.clientType}
+                          </span>
+                          <h3 className="mt-1 translate-y-3 text-xl font-semibold tracking-tight text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-focus-within:translate-y-0">
+                            {study.title}
+                          </h3>
+                        </div>
+                      </Link>
+
+                      <div className="mt-5 flex items-center justify-between gap-3">
+                        <span className="text-xs font-medium text-slate-400">
+                          {study.category}
+                        </span>
+                        <span className="text-xs font-semibold text-slate-700">
+                          {study.impact}
+                        </span>
+                      </div>
+                      <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-slate-900">
+                        {study.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                        {study.summary}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {study.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                          >
+                            {tag}
+                          </span>
+                        ))}
                       </div>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between gap-3">
-                      <span className="text-xs font-medium text-slate-400">
-                        {study.category}
-                      </span>
-                      <span className="text-xs font-semibold text-slate-700">
-                        {study.impact}
-                      </span>
+                    <div className="mt-5 border-t border-slate-100 pt-4">
+                      <Link
+                        href={getCaseHref(study.slug)}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 transition-colors hover:text-blue-900"
+                      >
+                        <span>{copy.caseStudies.detailLinkLabel}</span>
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                          aria-hidden={true}
+                        />
+                      </Link>
                     </div>
-                    <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-slate-900">
-                      {study.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                      {study.summary}
-                    </p>
                   </motion.article>
                 ))}
               </div>
             </div>
           </section>
-        </main>
 
-        {/* ================================================================ */}
-        {/* 6. FOOTER                                                        */}
-        {/* ================================================================ */}
-        <footer
-          id="iletisim"
-          inert={isMobileMenuOpen || undefined}
-          className="scroll-mt-20 border-t border-slate-900 bg-slate-950 text-slate-300"
-        >
-          <div className="mx-auto max-w-7xl px-6 pb-14 pt-24 md:px-10 md:pt-28">
-            <div className="flex flex-col justify-between gap-12 border-b border-slate-800/80 pb-16 md:flex-row md:items-end">
-              <div className="max-w-xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                  {copy.footer.eyebrow}
-                </p>
-                <p className="mt-4 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-                  {copy.footer.tagline}
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-4 text-sm">
-                <a
-                  href="mailto:info@normturk.dev"
-                  className="inline-flex items-center gap-2.5 font-medium text-white transition-colors hover:text-blue-300"
+          {/* ============================================================== */}
+          {/* 8. HAKKIMIZDA / CORPORATE ENGINEERING TEAM                     */}
+          {/* ============================================================== */}
+          <section
+            id="hakkimizda"
+            className="scroll-mt-20 border-y border-slate-200/80 bg-[#FAFAFA] py-24 md:py-32"
+          >
+            <div className="mx-auto max-w-7xl px-6 md:px-10">
+              <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+                <motion.div
+                  variants={sectionRevealVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="lg:col-span-5"
                 >
-                  <Mail className="h-4 w-4 text-slate-400" aria-hidden={true} />
-                  <span>info@normturk.dev</span>
-                </a>
-                <div className="inline-flex items-center gap-2.5 text-slate-400">
-                  <MapPin
-                    className="h-4 w-4 text-slate-500"
-                    aria-hidden={true}
-                  />
-                  <span>{copy.footer.location}</span>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-900">
+                    {copy.about.eyebrow}
+                  </p>
+                  <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">
+                    {copy.about.title}
+                  </h2>
+                  <p className="mt-5 text-base font-medium leading-relaxed text-slate-700">
+                    {copy.about.lead}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-500 md:text-base">
+                    {copy.about.body}
+                  </p>
+                  <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-600">
+                    <Users className="h-3.5 w-3.5 text-blue-900" aria-hidden={true} />
+                    <span>{copy.about.locationBadge}</span>
+                  </div>
+                </motion.div>
+
+                <div className="grid grid-cols-1 gap-4 lg:col-span-7">
+                  {copy.about.teamPillars.map((pillar) => {
+                    const Icon = TEAM_ICONS[pillar.id];
+                    return (
+                      <motion.div
+                        key={pillar.id}
+                        variants={sectionRevealVariants}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        className="flex flex-col gap-4 rounded-2xl border border-slate-200/90 bg-white p-6 sm:flex-row sm:items-start sm:justify-between"
+                      >
+                        <div className="flex items-start gap-4">
+                          <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-800">
+                            <Icon className="h-5 w-5" aria-hidden={true} />
+                          </div>
+                          <div>
+                            <h3 className="text-base font-semibold tracking-tight text-slate-900">
+                              {pillar.role}
+                            </h3>
+                            <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+                              {pillar.description}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 self-start rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-medium text-slate-600">
+                          {pillar.focus}
+                        </span>
+                      </motion.div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
+          </section>
 
-            <div className="mt-10 flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center">
-              <p>{copy.footer.copyright}</p>
-              <p>{copy.footer.subline}</p>
+          {/* ============================================================== */}
+          {/* 9. TEKNOLOJİ YIĞINI / TECHNOLOGY STACK                         */}
+          {/* ============================================================== */}
+          <section className="bg-white py-20 md:py-28">
+            <div className="mx-auto max-w-7xl px-6 md:px-10">
+              <motion.div
+                variants={sectionRevealVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end"
+              >
+                <div className="max-w-2xl">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+                    {copy.techStack.eyebrow}
+                  </p>
+                  <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">
+                    {copy.techStack.title}
+                  </h2>
+                </div>
+                <p className="max-w-md text-sm leading-relaxed text-slate-500 md:text-base">
+                  {copy.techStack.subtitle}
+                </p>
+              </motion.div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {copy.techStack.items.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="rounded-2xl border border-slate-200/80 bg-[#FAFAFA] p-6 transition-colors hover:border-slate-300"
+                  >
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-900">
+                      {tech.category}
+                    </p>
+                    <h3 className="mt-2 text-base font-semibold tracking-tight text-slate-900">
+                      {tech.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+                      {tech.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        </footer>
+          </section>
+
+          {/* ============================================================== */}
+          {/* 10. SIK SORULAN SORULAR / FAQ                                  */}
+          {/* ============================================================== */}
+          <section className="border-t border-slate-200/80 bg-[#FAFAFA] py-24 md:py-28">
+            <div className="mx-auto max-w-4xl px-6 md:px-10">
+              <motion.div
+                variants={sectionRevealVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="mb-12 text-center"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-900">
+                  {copy.faq.eyebrow}
+                </p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">
+                  {copy.faq.title}
+                </h2>
+                <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-500">
+                  {copy.faq.subtitle}
+                </p>
+              </motion.div>
+
+              <div className="space-y-3">
+                {copy.faq.items.map((item) => (
+                  <details
+                    key={item.question}
+                    className="group rounded-2xl border border-slate-200/90 bg-white p-6 transition-colors open:border-slate-300"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold tracking-tight text-slate-900 focus:outline-none">
+                      <span>{item.question}</span>
+                      <ChevronDown
+                        className="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
+                        aria-hidden={true}
+                      />
+                    </summary>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-500 md:text-base">
+                      {item.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ============================================================== */}
+          {/* 11. CLOSING CTA BAND                                           */}
+          {/* ============================================================== */}
+          <section className="bg-white py-20 md:py-24">
+            <div className="mx-auto max-w-7xl px-6 md:px-10">
+              <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 p-10 text-white md:p-16">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-blue-800/20 blur-3xl"
+                />
+
+                <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+                  <div className="max-w-2xl">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
+                      {copy.closingCta.eyebrow}
+                    </p>
+                    <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white md:text-5xl">
+                      {copy.closingCta.title}
+                    </h2>
+                    <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
+                      {copy.closingCta.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4">
+                    <MagneticWrapper>
+                      <Button
+                        asChild
+                        size="lg"
+                        className="h-12 rounded-xl bg-white px-7 text-sm font-semibold text-slate-900 hover:bg-slate-100"
+                      >
+                        <a
+                          href="mailto:info@normturk.dev"
+                          className="inline-flex items-center gap-2.5"
+                        >
+                          <Mail className="h-4 w-4" aria-hidden={true} />
+                          <span>{copy.closingCta.primaryCta}</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden={true} />
+                        </a>
+                      </Button>
+                    </MagneticWrapper>
+
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="lg"
+                      className="h-12 rounded-xl border-slate-700 bg-slate-900/70 px-6 text-sm font-medium text-slate-200 hover:border-slate-600 hover:bg-slate-900 hover:text-white"
+                    >
+                      <Link href={legalHref}>
+                        <MapPin className="h-4 w-4" aria-hidden={true} />
+                        <span>{copy.closingCta.secondaryCta}</span>
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <SiteFooter locale={locale} inert={isMobileMenuOpen} />
       </div>
     </MotionConfig>
   );
 }
-
