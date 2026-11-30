@@ -199,19 +199,33 @@ export function SiteHeader({
             aria-label={copy.header.navLabel}
             className="hidden items-center gap-7 lg:gap-9 md:flex"
           >
-            {copy.header.navItems.map((item) => (
-              <a
-                key={item.href}
-                href={resolveHref(item.href)}
-                className="group relative py-1 text-sm font-medium text-slate-500 transition-colors duration-200 hover:text-slate-900 focus:outline-none focus-visible:text-slate-900"
-              >
-                <span>{item.label}</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
-                />
-              </a>
-            ))}
+            {copy.header.navItems.map((item) =>
+              isSubpage ? (
+                <Link
+                  key={item.href}
+                  href={resolveHref(item.href)}
+                  className="group relative py-1 text-sm font-medium text-slate-500 transition-colors duration-200 hover:text-slate-900 focus:outline-none focus-visible:text-slate-900"
+                >
+                  <span>{item.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                  />
+                </Link>
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="group relative py-1 text-sm font-medium text-slate-500 transition-colors duration-200 hover:text-slate-900 focus:outline-none focus-visible:text-slate-900"
+                >
+                  <span>{item.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                  />
+                </a>
+              )
+            )}
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -295,20 +309,35 @@ export function SiteHeader({
                 aria-label={copy.header.mobileNavLabel}
                 className="flex flex-col"
               >
-                {copy.header.navItems.map((item) => (
-                  <a
-                    key={item.href}
-                    href={resolveHref(item.href)}
-                    onClick={() => closeMobileMenu(false)}
-                    className="flex items-center justify-between border-b border-slate-100 py-4 text-base font-medium text-slate-800 transition-colors hover:text-blue-900"
-                  >
-                    <span>{item.label}</span>
-                    <ArrowRight
-                      className="h-4 w-4 text-slate-400"
-                      aria-hidden={true}
-                    />
-                  </a>
-                ))}
+                {copy.header.navItems.map((item) =>
+                  isSubpage ? (
+                    <Link
+                      key={item.href}
+                      href={resolveHref(item.href)}
+                      onClick={() => closeMobileMenu(false)}
+                      className="flex items-center justify-between border-b border-slate-100 py-4 text-base font-medium text-slate-800 transition-colors hover:text-blue-900"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight
+                        className="h-4 w-4 text-slate-400"
+                        aria-hidden={true}
+                      />
+                    </Link>
+                  ) : (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => closeMobileMenu(false)}
+                      className="flex items-center justify-between border-b border-slate-100 py-4 text-base font-medium text-slate-800 transition-colors hover:text-blue-900"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight
+                        className="h-4 w-4 text-slate-400"
+                        aria-hidden={true}
+                      />
+                    </a>
+                  )
+                )}
               </nav>
               <div className="mt-6 flex items-center justify-between gap-3">
                 <LanguageSwitcher
