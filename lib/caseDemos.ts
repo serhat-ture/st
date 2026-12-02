@@ -30,6 +30,27 @@ export interface SportsSessionItem {
   availability: string;
 }
 
+export interface BudgetProgramItem {
+  id: string;
+  directorate: string;
+  year: string;
+  program: string;
+  allocatedLabel: string;
+  executionPercent: number;
+  kpiSummary: string;
+  statusLabel: string;
+}
+
+export interface MuseumExhibitItem {
+  id: string;
+  gallery: string;
+  era: string;
+  title: string;
+  format: string;
+  audioDuration: string;
+  accessibilityTag: string;
+}
+
 export interface CaseDemoDictionary {
   liveBadge: string;
   latencyTag: string;
@@ -37,6 +58,10 @@ export interface CaseDemoDictionary {
   resultsSuffix: string;
   emptyState: string;
   allLabel: string;
+  searchPlaceholder: string;
+  searchAriaLabel: string;
+  exportCsvLabel: string;
+  printTableLabel: string;
   employment: {
     heading: string;
     subtitle: string;
@@ -57,6 +82,21 @@ export interface CaseDemoDictionary {
     disciplineFilterLabel: string;
     dayFilterLabel: string;
     items: SportsSessionItem[];
+  };
+  budget: {
+    heading: string;
+    subtitle: string;
+    directorateFilterLabel: string;
+    yearFilterLabel: string;
+    executionLabel: string;
+    items: BudgetProgramItem[];
+  };
+  museum: {
+    heading: string;
+    subtitle: string;
+    galleryFilterLabel: string;
+    formatFilterLabel: string;
+    items: MuseumExhibitItem[];
   };
   diagram: {
     eyebrow: string;
@@ -79,6 +119,10 @@ export const CASE_DEMOS: Record<Locale, CaseDemoDictionary> = {
     emptyState:
       "Seçili kriterlere uygun örnek kayıt bulunamadı. Filtreleri sıfırlayarak tüm kayıtları görebilirsiniz.",
     allLabel: "Tümü",
+    searchPlaceholder: "Hızlı arama (ör. Çankaya, yüzme, 3–4 yaş, fen işleri...)",
+    searchAriaLabel: "Örnek kayıtlar içinde ara",
+    exportCsvLabel: "CSV İndir",
+    printTableLabel: "Listeyi Yazdır",
     employment: {
       heading: "Belediye İstihdam Vitrini — Canlı Filtreleme",
       subtitle:
@@ -286,6 +330,139 @@ export const CASE_DEMOS: Record<Locale, CaseDemoDictionary> = {
         },
       ],
     },
+    budget: {
+      heading: "Açık Bütçe & Stratejik Plan — Canlı Gerçekleşme Panosu",
+      subtitle:
+        "Müdürlük ve mali dönem seçerek bütçe gerçekleşme oranlarını inceleyin, açık veri olarak CSV indirin.",
+      directorateFilterLabel: "Müdürlük",
+      yearFilterLabel: "Mali Yıl",
+      executionLabel: "Gerçekleşme",
+      items: [
+        {
+          id: "bud-1",
+          directorate: "Fen İşleri",
+          year: "2026",
+          program: "Yaya Erişilebilirliği & Akıllı Kavşak Yenileme",
+          allocatedLabel: "48,5 Milyon TL",
+          executionPercent: 84,
+          kpiSummary: "18 / 21 mahalle aksı tamamlandı",
+          statusLabel: "Takvimde",
+        },
+        {
+          id: "bud-2",
+          directorate: "Sosyal & Kreş",
+          year: "2026",
+          program: "Yeni Mahalle Kreşi & Çocuk Akademisi Kapasite Artışı",
+          allocatedLabel: "32,0 Milyon TL",
+          executionPercent: 92,
+          kpiSummary: "4 yeni şube · +320 öğrenci kontenjanı",
+          statusLabel: "Tamamlanıyor",
+        },
+        {
+          id: "bud-3",
+          directorate: "Park & Çevre",
+          year: "2026",
+          program: "Güneş Enerjili Park Aydınlatma & Yağmur Suyu Hasadı",
+          allocatedLabel: "21,4 Milyon TL",
+          executionPercent: 76,
+          kpiSummary: "14 parkta %38 enerji tasarrufu",
+          statusLabel: "Devam Ediyor",
+        },
+        {
+          id: "bud-4",
+          directorate: "Bilgi İşlem",
+          year: "2026",
+          program: "WCAG 2.1 AA Erişilebilir Portal & KVKK Modernizasyonu",
+          allocatedLabel: "9,8 Milyon TL",
+          executionPercent: 95,
+          kpiSummary: "12 belediye servisinde 100/100 hız hedefi",
+          statusLabel: "Tamamlandı",
+        },
+        {
+          id: "bud-5",
+          directorate: "Fen İşleri",
+          year: "2025",
+          program: "Kırsal Mahalle Asfalt & İçme Suyu Hat Yenileme",
+          allocatedLabel: "41,2 Milyon TL",
+          executionPercent: 98,
+          kpiSummary: "64 km altyapı hattı yenilendi",
+          statusLabel: "Tamamlandı",
+        },
+        {
+          id: "bud-6",
+          directorate: "Sosyal & Kreş",
+          year: "2025",
+          program: "Ücretsiz Beslenme & Kütüphane Destek Programı",
+          allocatedLabel: "19,6 Milyon TL",
+          executionPercent: 100,
+          kpiSummary: "4.200 öğrenciye yıllık destek",
+          statusLabel: "Tamamlandı",
+        },
+      ],
+    },
+    museum: {
+      heading: "Dijital Kent Müzesi — Kalıcı Galeri & Sesli Rehber Arşivi",
+      subtitle:
+        "Sergi salonu ve deneyim biçimine göre müze koleksiyonunu anında filtreleyin, sesli rehber ve erişilebilirlik etiketlerini inceleyin.",
+      galleryFilterLabel: "Galeri",
+      formatFilterLabel: "Deneyim Türü",
+      items: [
+        {
+          id: "mus-1",
+          gallery: "Doğa Tarihi",
+          era: "10 Milyon Yıl Önce",
+          title: "Anadolu Paleontoloji & Doğa Tarihi Salonu",
+          format: "360° Sanal Tur",
+          audioDuration: "02:45 Sesli Rehber",
+          accessibilityTag: "Altyazı + TR/EN",
+        },
+        {
+          id: "mus-2",
+          gallery: "Arkeoloji",
+          era: "MÖ 2000 – MS 300",
+          title: "Höyük Buluntuları & Törensel Seramik Koleksiyonu",
+          format: "Dijital Arşiv",
+          audioDuration: "03:10 Sesli Rehber",
+          accessibilityTag: "Yüksek Kontrast + TR/EN",
+        },
+        {
+          id: "mus-3",
+          gallery: "Cumhuriyet Dönemi",
+          era: "1933 – 1939",
+          title: "Yerel Yönetimde Öncü Kadınlar: 5 Sahnelik Anlatı",
+          format: "Sesli Rehber",
+          audioDuration: "04:20 Sesli Rehber",
+          accessibilityTag: "Altyazı + 1x/1.5x Hız",
+        },
+        {
+          id: "mus-4",
+          gallery: "Cumhuriyet Dönemi",
+          era: "1934 – 1956",
+          title: "Tarihi Müze Evi 360° Panoramik Oda Gezisi",
+          format: "360° Sanal Tur",
+          audioDuration: "02:15 Sesli Rehber",
+          accessibilityTag: "Klavye Destekli Tur",
+        },
+        {
+          id: "mus-5",
+          gallery: "Kent Belleği",
+          era: "1950 – 2026",
+          title: "Yerleşim Haritası & Sözlü Tarih Video Arşivi",
+          format: "Dijital Arşiv",
+          audioDuration: "03:40 Sesli Rehber",
+          accessibilityTag: "Altyazı + Transkript",
+        },
+        {
+          id: "mus-6",
+          gallery: "Kent Belleği",
+          era: "Güncel Eğitim",
+          title: "Öğrenciler İçin Etkileşimli Müze Çalışma Rehberi",
+          format: "Sesli Rehber",
+          audioDuration: "01:55 Sesli Rehber",
+          accessibilityTag: "Yalın Dil + A4 Yazdır",
+        },
+      ],
+    },
     diagram: {
       eyebrow: "Teknik Dağıtım Akışı",
       title: "Sıfır darboğazlı, veritabanısız yayın mimarisi.",
@@ -325,6 +502,10 @@ export const CASE_DEMOS: Record<Locale, CaseDemoDictionary> = {
     emptyState:
       "No sample records match the selected criteria. Reset filters to view all items.",
     allLabel: "All",
+    searchPlaceholder: "Quick search (e.g. Central, swimming, ages 3–4, parks...)",
+    searchAriaLabel: "Search sample entries",
+    exportCsvLabel: "Export CSV",
+    printTableLabel: "Print View",
     employment: {
       heading: "Municipal Career Showcase — Live Filtering",
       subtitle:
@@ -529,6 +710,139 @@ export const CASE_DEMOS: Record<Locale, CaseDemoDictionary> = {
           venue: "Indoor Court 1",
           ageRange: "Ages 14–18",
           availability: "2 Spots Left",
+        },
+      ],
+    },
+    budget: {
+      heading: "Open Budget & Strategic Plan — Live Execution Hub",
+      subtitle:
+        "Filter municipal programs by directorate and fiscal year, inspect execution bars, and export clean CSV open data.",
+      directorateFilterLabel: "Directorate",
+      yearFilterLabel: "Fiscal Year",
+      executionLabel: "Execution",
+      items: [
+        {
+          id: "bud-1",
+          directorate: "Public Works",
+          year: "2026",
+          program: "Pedestrian Accessibility & Smart Intersection Upgrade",
+          allocatedLabel: "€1.45M",
+          executionPercent: 84,
+          kpiSummary: "18 / 21 neighborhood corridors completed",
+          statusLabel: "On Track",
+        },
+        {
+          id: "bud-2",
+          directorate: "Education & Care",
+          year: "2026",
+          program: "Neighborhood Daycare & Early Academy Expansion",
+          allocatedLabel: "€960K",
+          executionPercent: 92,
+          kpiSummary: "4 new branches · +320 student seats",
+          statusLabel: "Near Completion",
+        },
+        {
+          id: "bud-3",
+          directorate: "Parks & Climate",
+          year: "2026",
+          program: "Solar Park Lighting & Rainwater Harvesting Grid",
+          allocatedLabel: "€640K",
+          executionPercent: 76,
+          kpiSummary: "38% energy reduction across 14 parks",
+          statusLabel: "In Progress",
+        },
+        {
+          id: "bud-4",
+          directorate: "Digital & IT",
+          year: "2026",
+          program: "WCAG 2.1 AA Portal & Zero-Tracker Privacy Rollout",
+          allocatedLabel: "€295K",
+          executionPercent: 95,
+          kpiSummary: "12 public services at 100/100 CWV target",
+          statusLabel: "Completed",
+        },
+        {
+          id: "bud-5",
+          directorate: "Public Works",
+          year: "2025",
+          program: "District Road Resurfacing & Water Main Renewal",
+          allocatedLabel: "€1.24M",
+          executionPercent: 98,
+          kpiSummary: "64 km of utility lines upgraded",
+          statusLabel: "Completed",
+        },
+        {
+          id: "bud-6",
+          directorate: "Education & Care",
+          year: "2025",
+          program: "Student Nutrition & Neighborhood Library Grant",
+          allocatedLabel: "€590K",
+          executionPercent: 100,
+          kpiSummary: "4,200 students supported year-round",
+          statusLabel: "Completed",
+        },
+      ],
+    },
+    museum: {
+      heading: "Digital City Museum — Permanent Gallery & Audio Archive",
+      subtitle:
+        "Filter curatorial exhibits by gallery and experience format, inspect audio-guide metadata, and export CSV records.",
+      galleryFilterLabel: "Gallery",
+      formatFilterLabel: "Experience Format",
+      items: [
+        {
+          id: "mus-1",
+          gallery: "Natural History",
+          era: "10 Million Years Ago",
+          title: "Anatolian Paleontology & Natural History Hall",
+          format: "360° Virtual Tour",
+          audioDuration: "02:45 Audio Guide",
+          accessibilityTag: "Captions + TR/EN",
+        },
+        {
+          id: "mus-2",
+          gallery: "Archaeology",
+          era: "2000 BCE – 300 CE",
+          title: "Mound Excavations & Ceremonial Ceramics Collection",
+          format: "Digital Archive",
+          audioDuration: "03:10 Audio Guide",
+          accessibilityTag: "High Contrast + TR/EN",
+        },
+        {
+          id: "mus-3",
+          gallery: "Republic Era",
+          era: "1933 – 1939",
+          title: "Pioneering Women in Local Governance: 5-Scene Story",
+          format: "Audio Guide",
+          audioDuration: "04:20 Audio Guide",
+          accessibilityTag: "Captions + Speed Control",
+        },
+        {
+          id: "mus-4",
+          gallery: "Republic Era",
+          era: "1934 – 1956",
+          title: "Historic Museum House 360° Panoramic Room Tour",
+          format: "360° Virtual Tour",
+          audioDuration: "02:15 Audio Guide",
+          accessibilityTag: "Keyboard Accessible",
+        },
+        {
+          id: "mus-5",
+          gallery: "Civic Memory",
+          era: "1950 – 2026",
+          title: "District Settlement Map & Oral History Archive",
+          format: "Digital Archive",
+          audioDuration: "03:40 Audio Guide",
+          accessibilityTag: "Captions + Transcript",
+        },
+        {
+          id: "mus-6",
+          gallery: "Civic Memory",
+          era: "Education",
+          title: "Interactive Student Study Pack & Printable Guide",
+          format: "Audio Guide",
+          audioDuration: "01:55 Audio Guide",
+          accessibilityTag: "Plain Language + A4 Print",
         },
       ],
     },

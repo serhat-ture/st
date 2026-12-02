@@ -93,8 +93,10 @@ export function ExecutiveBriefView({ locale }: { locale: Locale }) {
         </div>
 
         <main
+          id="main-content"
+          tabIndex={-1}
           inert={isMobileMenuOpen || undefined}
-          className="mx-auto max-w-4xl px-6 py-12 md:px-10 md:py-16 print:max-w-none print:p-0"
+          className="mx-auto max-w-4xl px-6 py-12 focus:outline-none md:px-10 md:py-16 print:max-w-none print:p-0"
         >
           {/* Non-printed top toolbar */}
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4 print:hidden">

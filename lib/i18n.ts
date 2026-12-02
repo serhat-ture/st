@@ -20,26 +20,47 @@ export interface TrustStandardCopy {
   description: string;
 }
 
+export interface ProductionScreenItem {
+  src: string;
+  width: number;
+  height: number;
+  badge: string;
+  title: string;
+  caption: string;
+  alt: string;
+}
+
 export interface CaseStudyCopy {
   slug: string;
   category: string;
   badge: string;
   title: string;
   clientType: string;
+  filterGroup:
+    | "municipality"
+    | "education"
+    | "sports"
+    | "transparency"
+    | "culture";
   summary: string;
   impact: string;
   tags: string[];
   scrimClass: string;
-  previewVariant: "employment" | "nursery" | "sports";
+  previewVariant: "employment" | "nursery" | "sports" | "budget" | "museum";
   ariaLabel: string;
   problem: string;
   solution: string;
+  citizenBenefits: string[];
+  institutionBenefits: string[];
   architectureHighlights: string[];
   deliverables: string[];
+  productionScreens?: ProductionScreenItem[];
 }
 
 export interface SolutionTabCopy {
   id: "municipalities" | "education" | "sports";
+  moduleCode: string;
+  deliveryEstimate: string;
   label: string;
   eyebrow: string;
   headline: string;
@@ -181,9 +202,31 @@ export interface SiteDictionary {
     nextCaseLabel: string;
     problemHeading: string;
     solutionHeading: string;
+    citizenBenefitsHeading: string;
+    institutionBenefitsHeading: string;
     architectureHeading: string;
     deliverablesHeading: string;
     requestCtaLabel: string;
+    printCaseLabel: string;
+    galleryHeading: string;
+    gallerySubtitle: string;
+    galleryPrivacyBadge: string;
+    anchorNav: {
+      overview: string;
+      gallery: string;
+      demo: string;
+      benefits: string;
+      architecture: string;
+      deliverables: string;
+    };
+    filterLabels: {
+      all: string;
+      municipality: string;
+      education: string;
+      sports: string;
+      transparency: string;
+      culture: string;
+    };
     items: CaseStudyCopy[];
   };
   about: {
@@ -369,6 +412,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       tabs: [
         {
           id: "municipalities",
+          moduleCode: "BL-01",
+          deliveryEstimate: "3–5 Hafta",
           label: "Belediyeler & İştirakler",
           eyebrow: "Kamu & Yerel Yönetimler",
           headline:
@@ -388,6 +433,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         },
         {
           id: "education",
+          moduleCode: "KR-02",
+          deliveryEstimate: "3–4 Hafta",
           label: "Eğitim & Kreş Ağları",
           eyebrow: "Kreşler, Akademiler & Okullar",
           headline:
@@ -407,6 +454,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         },
         {
           id: "sports",
+          moduleCode: "SP-03",
+          deliveryEstimate: "2–4 Hafta",
           label: "Spor Kulüpleri & Tesisler",
           eyebrow: "Belediye & Profesyonel Spor Kompleksleri",
           headline:
@@ -523,36 +572,92 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       nextCaseLabel: "Sonraki Vaka",
       problemHeading: "Karşılaşılan Problem",
       solutionHeading: "Mimari Çözüm",
+      citizenBenefitsHeading: "Vatandaş İçin Fayda",
+      institutionBenefitsHeading: "Kurum İçin Fayda",
       architectureHeading: "Öne Çıkan Mimari Kararlar",
       deliverablesHeading: "Teslimat Kapsamı",
       requestCtaLabel: "Benzer Bir Proje İçin İletişime Geç",
+      printCaseLabel: "Vakayı Yazdır",
+      galleryHeading: "Anonimleştirilmiş Gerçek Üretim Ekranları",
+      gallerySubtitle:
+        "Canlı projelerimizden alınan bu ekran görüntüleri KVKK ve kurumsal gizlilik ilkeleri gereği kurum adları ile kişisel verilerden tamamen arındırılmıştır.",
+      galleryPrivacyBadge: "Anonimleştirilmiş · 0 Kişisel Veri",
+      anchorNav: {
+        overview: "Özet",
+        gallery: "Üretim Ekranları",
+        demo: "Canlı Demo",
+        benefits: "Vatandaş & Kurum",
+        architecture: "Mimari",
+        deliverables: "Teslimatlar",
+      },
+      filterLabels: {
+        all: "Tümü",
+        municipality: "Belediye",
+        education: "Eğitim & Kreş",
+        sports: "Spor",
+        transparency: "Şeffaflık & Bütçe",
+        culture: "Kültür & Müze",
+      },
       items: [
         {
           slug: "belediye-istihdam",
           category: "İstihdam & Kariyer Mimarisi",
-          badge: "İnteraktif Mimari Konsept",
+          badge: "Anonimleştirilmiş Gerçek Proje",
           title: "Belediye İstihdam Merkezi",
-          clientType: "Belediye İştiraki",
+          clientType: "İlçe Belediyesi İstihdam Ofisi",
+          filterGroup: "municipality",
           summary:
-            "İlçe genelindeki iş arayan vatandaşlar ile yerel sanayi kuruluşlarını buluşturan yüksek erişilebilirlikli kariyer vitrini.",
-          impact: "100/100 CWV Hedefli",
-          tags: ["KVKK", "WCAG AA", "Mobil Öncelikli"],
+            "İlçe genelindeki iş arayan vatandaşlar, engelli istihdam takibi ve yerel işverenleri tek panelde buluşturan yüksek erişilebilirlikli kariyer ve yönetim platformu.",
+          impact: "1.095+ Aday · Canlı Analitik",
+          tags: ["Gerçek Proje", "KVKK", "Yönetim & Raporlama"],
           scrimClass: "from-slate-950/90 via-slate-950/50 to-transparent",
           previewVariant: "employment",
           ariaLabel: "Belediye İstihdam Merkezi arayüz mimarisi önizlemesi",
           problem:
-            "Geleneksel belediye istihdam portalları ağır veritabanı sorguları nedeniyle toplu ilan dönemlerinde yavaşlamakta ve mobil cihazlarda iş arayan vatandaşlar için karmaşık form adımları üretmektedir.",
+            "Geleneksel belediye istihdam süreçleri dağınık elektronik tablolar ve ağır veritabanı sorguları nedeniyle toplu ilan dönemlerinde yavaşlamakta, engelli istihdamı ve sektörel talep raporlaması manuel yürütülmektedir.",
           solution:
-            "İlan kataloğunu önceden derlenmiş filtreli görünümlerle sunan, sıfır sunucu gecikmeli ve net başvuru yönlendirmeli bir kariyer vitrini mimarisi kurgulandı.",
+            "Vatandaşlar için anlık filtrelenebilir ilan vitrini, kurum personeli için ise aday/işveren KPI özetleri, engelli istihdam takibi ve aylık işe yerleşme analitiği sunan bütünleşik bir platform kurgulandı.",
+          citizenBenefits: [
+            "İlçe, sektör ve anahtar kelimeyle sayfa yenilenmeden anında uygun iş bulma",
+            "Mobilde karmaşık üyelik duvarı olmadan tek ekranda açık başvuru rehberi",
+            "Ekran okuyucu ve klavye ile tam erişilebilir pozisyon kartları",
+          ],
+          institutionBenefits: [
+            "Toplam aday, aktif ilan, işe yerleşen ve engelli istihdam KPI'larını tek ekranda izleme",
+            "Aylık işe yerleşme trendi ve en çok aranan meslek raporlarıyla veriye dayalı karar alma",
+            "CSV/A4 çıktısıyla hızlı meclis, İŞKUR ve birim raporlaması",
+          ],
           architectureHighlights: [
             "Sektör, ilçe ve çalışma türüne göre istemci tarafında milisaniyelik filtreleme",
-            "Veritabanı oturumu gerektirmeyen, KVKK uyumlu başvuru yönlendirme akışı",
-            "WCAG 2.1 AA kontrast ve tam klavye erişilebilirliği",
+            "Engelli vatandaş istihdamı ve sektörel talep dağılımı için özel analitik modülleri",
+            "WCAG 2.1 AA kontrast, açık/koyu tema desteği ve tam klavye erişilebilirliği",
           ],
           deliverables: [
             "Kurumsal Kariyer Vitrini",
-            "Mobil Öncelikli İlan Kartları",
-            "Erişilebilirlik & Performans Denetimi",
+            "Yönetim & KPI Analitik Paneli",
+            "Sektörel Raporlama & CSV Modülü",
+          ],
+          productionScreens: [
+            {
+              src: "/st/images/ui-employment-overview.webp",
+              width: 1440,
+              height: 686,
+              badge: "Yönetim Paneli · Genel Bakış",
+              title: "Kurumsal İstihdam KPI & Engelli Vatandaş Takip Ekranı",
+              caption:
+                "Toplam aday, aktif ilan, işe yerleşen ve kayıtlı işveren sayaçları ile Engelli Vatandaş İstihdamı modülünü tek bakışta sunan gerçek yönetim ekranı (kurum ve kullanıcı bilgileri anonimleştirilmiştir).",
+              alt: "Anonimleştirilmiş belediye istihdam merkezi genel bakış yönetim paneli ekran görüntüsü",
+            },
+            {
+              src: "/st/images/ui-employment-analytics.webp",
+              width: 1440,
+              height: 778,
+              badge: "Analitik · Raporlar",
+              title: "Aylık İşe Yerleşme Trendi & Sektörel Talep Dağılımı",
+              caption:
+                "Zaman serisi işe yerleşme grafiği, sektör bazlı personel talebi çubukları ve en çok aranan ilk 5 meslek grubunu gerçek zamanlı görselleştiren raporlama ekranı.",
+              alt: "Anonimleştirilmiş belediye istihdam merkezi aylık trend ve sektörel talep analitik raporu ekran görüntüsü",
+            },
           ],
         },
         {
@@ -561,6 +666,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           badge: "İnteraktif Mimari Konsept",
           title: "Belediye Kreş & Akademi Ağı",
           clientType: "Eğitim Hizmetleri Daire Başkanlığı",
+          filterGroup: "education",
           summary:
             "Çok şubeli belediye kreş ve etüt merkezleri için kontenjan takibi, şube rehberi ve şeffaf ön kayıt bilgilendirme arayüzü.",
           impact: "0.4s FCP Hedefli",
@@ -572,6 +678,16 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
             "Onlarca şubesi bulunan kreş ve akademi ağlarında veliler şube kapasitesi, yaş grubu kriterleri ve gerekli belgeler için dağınık PDF dosyaları arasında kaybolmaktadır.",
           solution:
             "Tüm şubeleri tek bir okunaklı arayüzde toplayan, yaş grubu ve mahalle bazlı rehberlik sunan sadeleştirilmiş bir veli bilgilendirme mimarisi tasarlandı.",
+          citizenBenefits: [
+            "Mahalle ve yaş grubuna göre açık kontenjanları saniyeler içinde karşılaştırma",
+            "Ağır PDF indirmeden mobilde net evrak listesi ve kayıt takvimi görme",
+            "Aile gizliliğini koruyan izleyici çerezsiz güvenli gezinme",
+          ],
+          institutionBenefits: [
+            "Kayıt dönemlerinde çağrı merkezi ve şube telefon yükünde belirgin azalma",
+            "Tüm şubelerin tek standart tasarım dili altında kolay güncellenmesi",
+            "Doluluk oranlarının şeffaf ve yazdırılabilir tablo olarak paylaşılması",
+          ],
           architectureHighlights: [
             "Şube bazlı kapasite, yaş aralığı ve ulaşım bilgisi kartları",
             "Ön kayıt takvimi ve adım adım evrak kontrol listesi",
@@ -586,29 +702,152 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "spor-kompleksi-portali",
           category: "Spor Kulüpleri & Tesisler",
-          badge: "İnteraktif Mimari Konsept",
+          badge: "Anonimleştirilmiş Gerçek Proje",
           title: "Ulusal Spor Kompleksi Portalı",
-          clientType: "Spor Kulübü",
+          clientType: "Belediye Spor Kulübü",
+          filterGroup: "sports",
           summary:
-            "Branş programları, saha doluluk duyuruları ve altyapı seçme takvimlerini tek çatı altında sunan ultra hızlı kurumsal platform.",
-          impact: "Yüksek Mobil Hız",
-          tags: ["Çift Dilli", "WebP Optimizasyon", "Hızlı"],
+            "Canlı maç merkezi, geri sayım, puan durumu, branş programları ve altyapı seçme takvimlerini tek çatı altında sunan ultra hızlı kurumsal spor platformu.",
+          impact: "Maç Merkezi & Canlı Fikstür",
+          tags: ["Gerçek Proje", "Maç Merkezi", "Çift Dilli"],
           scrimClass: "from-blue-950/90 via-slate-950/50 to-transparent",
           previewVariant: "sports",
           ariaLabel: "Ulusal Spor Kompleksi Portalı arayüz mimarisi önizlemesi",
           problem:
-            "Çok branşlı spor kompleksleri yüksek boyutlu tesis fotoğrafları ve karmaşık ders programları nedeniyle mobilde yavaş yüklenmekte, sezon duyuruları güncelliğini yitirmektedir.",
+            "Çok branşlı spor kulüpleri ve belediye kompleksleri yüksek boyutlu medya dosyaları, dağınık fikstür sayfaları ve mobil uyumsuz puan tabloları nedeniyle taraftar ve sporculara güncel bilgiyi hızlı ulaştıramamaktadır.",
           solution:
-            "WebP görsel optimizasyonu, sıfır düzen kayması (CLS) ve branş bazlı okunaklı takvim yapısıyla çalışan çift dilli bir tesis portalı kurgulandı.",
+            "Koyu tema Maç Merkezi, sıradaki karşılaşma geri sayımı, canlı puan durumu, WebP görsel optimizasyonu ve branş bazlı okunaklı takvim yapısıyla çalışan kurumsal bir spor portalı kurgulandı.",
+          citizenBenefits: [
+            "Sıradaki maç geri sayımı, fikstür ve puan durumuna mobilde saniyeler içinde erişim",
+            "Branş, gün ve yaş grubuna göre antrenman saatlerine anında ulaşma",
+            "Düşük internet hızında dahi anında açılan optimize tesis ve kulüp sayfaları",
+          ],
+          institutionBenefits: [
+            "Maç sonuçları ve sezon takvimi değişikliklerinin tek merkezden hızlı yayını",
+            "Maç günü yoğun taraftar trafiğinde sıfır kesinti ve öngörülebilir düşük maliyet",
+            "Yazdırılabilir seans listesiyle tesis giriş panolarına doğrudan çıktı alma",
+          ],
           architectureHighlights: [
+            "Geri sayım sayaçlı koyu tema Maç Merkezi ve öne çıkan kulüp satırlı Puan Durumu",
             "Branş, yaş grubu ve tesis salonuna göre hızlı program görünümü",
-            "Lazy-load ve sabit en-boy oranlı optimize tesis galerisi",
             "Türkçe ve İngilizce uluslararası turnuva duyuru desteği",
           ],
           deliverables: [
+            "Maç Merkezi & Puan Durumu Modülü",
             "Tesis & Branş Portalı",
-            "Seçme & Etkinlik Takvimi",
             "TR / EN Çift Dilli Yayın",
+          ],
+          productionScreens: [
+            {
+              src: "/st/images/ui-sports-matchcenter.webp",
+              width: 1440,
+              height: 777,
+              badge: "Canlı Modül · Maç Merkezi",
+              title: "Sıradaki Karşılaşma Geri Sayımı & Puan Durumu Arayüzü",
+              caption:
+                "Genel Bakış / Fikstür / Puan Durumu sekmeleri, saniyelik maç geri sayımı, son maç skoru ve kulübü görsel olarak vurgulayan lig tablosu (tüm kulüp adları ve armaları anonimleştirilmiştir).",
+              alt: "Anonimleştirilmiş belediye spor kulübü koyu tema maç merkezi, geri sayım ve puan durumu arayüz ekran görüntüsü",
+            },
+          ],
+        },
+        {
+          slug: "dijital-kent-muzesi",
+          category: "Kültürel Miras & Dijital Müze",
+          badge: "Anonimleştirilmiş Gerçek Proje",
+          title: "Dijital Kent Müzesi & Kültürel Arşiv Portalı",
+          clientType: "Kültür & Sosyal İşler Müdürlüğü",
+          filterGroup: "culture",
+          summary:
+            "360° müze evi gezisi, kronolojik zaman tüneli, sesli rehber, altyazı desteği ve yerleşik erişilebilirlik paneli sunan küratoryal dijital kent müzesi.",
+          impact: "360° Tur · Sesli Rehber · TR/EN",
+          tags: ["Gerçek Proje", "360° Müze", "Sesli Rehber & WCAG"],
+          scrimClass: "from-stone-950/90 via-stone-900/55 to-transparent",
+          previewVariant: "museum",
+          ariaLabel: "Dijital Kent Müzesi ve Kültürel Arşiv Portalı önizlemesi",
+          problem:
+            "Yerel müzelerin tarihi arşivleri, sözlü tarih kayıtları ve sergi salonları yalnızca fiziksel ziyaretçilerle sınırlı kalmakta; öğrenciler, araştırmacılar ve engelli bireyler için çevrimiçi, erişilebilir ve çok dilli erişim sağlanamamaktadır.",
+          solution:
+            "6 kalıcı galeri, 360° sanal müze evi gezisi, sahne bazlı kronolojik hikâye akışı, hız/altyazı kontrollü sesli rehber oynatıcısı ve TR/EN erişilebilirlik çubuğu içeren editöryel bir kültür platformu geliştirildi.",
+          citizenBenefits: [
+            "Fiziksel mesafe olmadan 360° sanal müze gezisi ve kronolojik zaman tüneli deneyimi",
+            "Altyazı ve oynatma hızı kontrollü (1x) dahili sesli rehber ile kapsayıcı dinleme",
+            "Üst çubukta tek tıkla erişilebilirlik ayarları ve TR/EN dil geçişi",
+          ],
+          institutionBenefits: [
+            "Kentin tarihi belge ve arşivlerinin kalıcı, denetlenebilir dijital envantere dönüşmesi",
+            "Okullar ve kültürel turizm için 7/24 açık, yüksek prestijli dijital tanıtım vitrini",
+            "Sıfır veritabanı riski ve düşük barındırma maliyetiyle uzun ömürlü arşiv yayını",
+          ],
+          architectureHighlights: [
+            "6 kalıcı galeri navigasyonu ve sahne bazlı (`01 / 05`) kronolojik hikâye akışı",
+            "Alt sabitlemeli sesli rehber oynatıcısı, altyazı desteği ve erişilebilirlik paneli",
+            "Yüksek çözünürlüklü tarihi arşiv görselleri için optimize WebP dağıtımı",
+          ],
+          deliverables: [
+            "Küratoryal Müze Lobisi & 6 Galeri",
+            "Kronolojik Hikâye & Sesli Rehber Oynatıcısı",
+            "TR / EN & Erişilebilirlik Paketi",
+          ],
+          productionScreens: [
+            {
+              src: "/st/images/ui-museum-hero.webp",
+              width: 1440,
+              height: 777,
+              badge: "Müze Lobisi · Giriş & Sesli Rehber",
+              title: "Küratoryal Giriş Ekranı, 360° Tur ve Sabit Sesli Rehber Çubuğu",
+              caption:
+                "6 kalıcı galeri üst navigasyonu, TR/EN dil seçici, özel Erişilebilirlik düğmesi, 360° sanal tur çağrısı ve altyazı/hız kontrollü sesli rehber barı (ilçe ve kurum adları anonimleştirilmiştir).",
+              alt: "Anonimleştirilmiş dijital kent müzesi giriş lobisi, erişilebilirlik paneli ve sesli rehber oynatıcısı ekran görüntüsü",
+            },
+            {
+              src: "/st/images/ui-museum-timeline.webp",
+              width: 1440,
+              height: 785,
+              badge: "Sergi Odası · Kronolojik Anlatı",
+              title: "5 Sahnelik Kronolojik Hikâye Kartları & Arşiv Okuma Alanı",
+              caption:
+                "Tarihi arşiv fotoğraflarını sahne bazlı (01–05) gezinme kontrolleri, dönem etiketleri ve senkron sesli anlatımla birleştiren etkileşimli sergi görünümü.",
+              alt: "Anonimleştirilmiş dijital kent müzesi 5 sahnelik kronolojik anlatı kartları ve tarihi arşiv ekran görüntüsü",
+            },
+          ],
+        },
+        {
+          slug: "acik-butce-seffaflik",
+          category: "Açık Yönetim & Şeffaflık",
+          badge: "İnteraktif Mimari Konsept",
+          title: "Belediye Açık Bütçe & Stratejik Plan Panosu",
+          clientType: "Mali Hizmetler & Strateji Geliştirme",
+          filterGroup: "transparency",
+          summary:
+            "Belediye bütçe kalemlerini, müdürlük gerçekleşme oranlarını ve stratejik plan hedeflerini vatandaşın anlayacağı görsel netlikte sunan şeffaflık portalı.",
+          impact: "CSV & A4 Hazır",
+          tags: ["Açık Veri", "Şeffaflık", "WCAG AA"],
+          scrimClass: "from-slate-950/90 via-blue-950/55 to-transparent",
+          previewVariant: "budget",
+          ariaLabel: "Belediye Açık Bütçe ve Stratejik Plan Panosu önizlemesi",
+          problem:
+            "Belediye bütçeleri ve faaliyet raporları çoğunlukla yüzlerce sayfalık taranmış PDF dosyaları içinde kaldığından vatandaşlar ve meclis üyeleri müdürlük bazlı gerçekleşmeleri hızla karşılaştıramamaktadır.",
+          solution:
+            "Müdürlük ve mali dönem bazlı filtrelenebilen, bütçe gerçekleşme çubukları, stratejik hedef yüzdeleri ve tek tıkla CSV/A4 çıktısı sunan hafif bir şeffaflık panosu tasarlandı.",
+          citizenBenefits: [
+            "Karmaşık mali tablolar yerine müdürlük bazlı görsel ilerleme çubuklarıyla net okuma",
+            "Yıl ve harcama alanına göre tek tıkla arama ve karşılaştırma imkânı",
+            "Açık veri formatında (CSV) indirilebilir şeffaf kamu kalemleri",
+          ],
+          institutionBenefits: [
+            "Meclis ve strateji sunumları için doğrudan A4 yazdırılabilir güncel özet",
+            "CİMER ve bilgi edinme başvurularını azaltan proaktif mali şeffaflık",
+            "Sıfır lisans maliyeti ve tam kurum mülkiyetli veri yayın altyapısı",
+          ],
+          architectureHighlights: [
+            "Müdürlük, mali yıl ve anahtar kelimeye göre sıfır gecikmeli bütçe filtreleme",
+            "UTF-8 BOM uyumlu tek tıkla Excel/CSV açık veri dışa aktarımı",
+            "Yüksek kontrastlı görsel çubuklar ve ekran okuyucu uyumlu veri etiketleri",
+          ],
+          deliverables: [
+            "Açık Bütçe & Hedef Panosu",
+            "CSV / A4 Raporlama Modülü",
+            "Açık Veri Yayın Şablonu",
           ],
         },
       ],
@@ -912,6 +1151,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       tabs: [
         {
           id: "municipalities",
+          moduleCode: "MN-01",
+          deliveryEstimate: "3–5 Weeks",
           label: "Municipalities & Affiliates",
           eyebrow: "Public Sector & Local Government",
           headline:
@@ -931,6 +1172,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         },
         {
           id: "education",
+          moduleCode: "ED-02",
+          deliveryEstimate: "3–4 Weeks",
           label: "Education & Daycare",
           eyebrow: "Daycares, Academies & Schools",
           headline:
@@ -950,6 +1193,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         },
         {
           id: "sports",
+          moduleCode: "SP-03",
+          deliveryEstimate: "2–4 Weeks",
           label: "Sports Clubs & Venues",
           eyebrow: "Municipal & National Sports Complexes",
           headline:
@@ -1066,36 +1311,92 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       nextCaseLabel: "Next Case Study",
       problemHeading: "The Challenge",
       solutionHeading: "Architectural Solution",
+      citizenBenefitsHeading: "For Citizens",
+      institutionBenefitsHeading: "For the Institution",
       architectureHeading: "Key Architectural Decisions",
       deliverablesHeading: "Deliverables",
       requestCtaLabel: "Discuss a Similar Project",
+      printCaseLabel: "Print Case Study",
+      galleryHeading: "Anonymized Real Production Screens",
+      gallerySubtitle:
+        "Captured from real institutional builds—municipality names, club crests, and personal data have been completely anonymized under GDPR/KVKK privacy principles.",
+      galleryPrivacyBadge: "Anonymized · 0 Personal Data",
+      anchorNav: {
+        overview: "Overview",
+        gallery: "Production UI",
+        demo: "Live Demo",
+        benefits: "Citizen & Org",
+        architecture: "Architecture",
+        deliverables: "Deliverables",
+      },
+      filterLabels: {
+        all: "All",
+        municipality: "Municipality",
+        education: "Education & Daycare",
+        sports: "Sports",
+        transparency: "Open Budget",
+        culture: "Culture & Museum",
+      },
       items: [
         {
           slug: "belediye-istihdam",
           category: "Employment & Career Architecture",
-          badge: "Interactive Concept Blueprint",
+          badge: "Anonymized Production Project",
           title: "Municipal Employment Center",
-          clientType: "Municipal Affiliate",
+          clientType: "District Municipality Career Office",
+          filterGroup: "municipality",
           summary:
-            "A high-accessibility career showcase connecting local job seekers with regional industrial employers across the municipality.",
-          impact: "100/100 CWV Target",
-          tags: ["GDPR/KVKK", "WCAG AA", "Mobile-First"],
+            "A high-accessibility career showcase and administrative analytics hub uniting local job seekers, inclusive employment tracking, and regional employers.",
+          impact: "1,095+ Candidates · Live Analytics",
+          tags: ["Production UI", "GDPR/KVKK", "Analytics"],
           scrimClass: "from-slate-950/90 via-slate-950/50 to-transparent",
           previewVariant: "employment",
           ariaLabel: "Municipal Employment Center interface architecture preview",
           problem:
-            "Conventional municipal job boards suffer from heavy database queries during peak hiring drives and present overly complex multi-step forms on mobile phones.",
+            "Conventional municipal career workflows rely on fragmented spreadsheets and sluggish database portals, leaving inclusive employment tracking and sectoral labor demand reporting entirely manual.",
           solution:
-            "Engineered a zero-latency career showcase with instant client-side filtering and clear, accessible application guidance.",
+            "Delivered a unified platform pairing a zero-latency citizen job showcase with an institutional dashboard tracking placements, disability inclusion, and monthly labor-market trends.",
+          citizenBenefits: [
+            "Filter roles instantly by district, sector, and keywords without page reloads",
+            "Clear mobile application guidance with zero mandatory registration wall",
+            "Full keyboard and screen-reader accessible role cards",
+          ],
+          institutionBenefits: [
+            "Track total candidates, active roles, placements, and inclusive hiring KPIs on one screen",
+            "Make data-backed workforce decisions using monthly placement trends and top-demand charts",
+            "Instant CSV and A4 print exports for council and employment-agency reporting",
+          ],
           architectureHighlights: [
             "Millisecond filtering by sector, district, and employment type",
-            "Session-free, privacy-first application routing",
-            "WCAG 2.1 AA contrast ratios and full keyboard navigation",
+            "Dedicated analytics views for disability employment and sectoral labor demand",
+            "WCAG 2.1 AA contrast ratios, theme switcher, and full keyboard navigation",
           ],
           deliverables: [
             "Public Career Showcase",
-            "Mobile-First Role Cards",
-            "Accessibility & CWV Audit",
+            "Admin KPI & Inclusion Dashboard",
+            "Sectoral Analytics & CSV Module",
+          ],
+          productionScreens: [
+            {
+              src: "/st/images/ui-employment-overview.webp",
+              width: 1440,
+              height: 686,
+              badge: "Admin Panel · Overview",
+              title: "Institutional Employment KPIs & Inclusive Hiring Tracker",
+              caption:
+                "Production dashboard surfacing total candidates, active postings, placements, registered employers, and the Disability Employment module (institution and user identities anonymized).",
+              alt: "Anonymized municipal employment center overview dashboard screenshot",
+            },
+            {
+              src: "/st/images/ui-employment-analytics.webp",
+              width: 1440,
+              height: 778,
+              badge: "Analytics · Reports",
+              title: "Monthly Placement Trend & Sectoral Demand Distribution",
+              caption:
+                "Interactive reporting view visualizing monthly hiring trends, sectoral demand distribution bars, and the top 5 most requested professions across the municipality.",
+              alt: "Anonymized municipal employment center monthly trend and sectoral demand analytics screenshot",
+            },
           ],
         },
         {
@@ -1104,6 +1405,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           badge: "Interactive Concept Blueprint",
           title: "Municipal Daycare & Academy Network",
           clientType: "Department of Educational Services",
+          filterGroup: "education",
           summary:
             "Quota visibility, branch directory, and transparent pre-registration guidance across multi-branch municipal daycare and study centers.",
           impact: "0.4s FCP Target",
@@ -1116,6 +1418,16 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
             "Parents navigating multi-branch daycare networks often struggle with scattered PDFs for branch capacities, age brackets, and enrollment paperwork.",
           solution:
             "Unified all branches into a single scannable parent guide filtered by neighborhood and age group, eliminating unnecessary phone inquiries.",
+          citizenBenefits: [
+            "Compare open seats by district and age bracket in seconds",
+            "Read term checklists on mobile without downloading heavy PDF files",
+            "Privacy-safe browsing with zero behavioral cookies or ad trackers",
+          ],
+          institutionBenefits: [
+            "Noticeable reduction in registration-season phone and desk inquiries",
+            "Unified visual standard across dozens of distributed branches",
+            "Exportable quota snapshots for rapid directorate coordination",
+          ],
           architectureHighlights: [
             "Branch-level quota, age bracket, and transit cards",
             "Interactive term calendar and document checklist",
@@ -1130,30 +1442,155 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "spor-kompleksi-portali",
           category: "Sports Clubs & Facilities",
-          badge: "Interactive Concept Blueprint",
+          badge: "Anonymized Production Project",
           title: "National Sports Complex Portal",
-          clientType: "Sports Club",
+          clientType: "Municipal Sports Club",
+          filterGroup: "sports",
           summary:
-            "An ultra-fast institutional platform unifying branch schedules, court availability notices, and youth tryout calendars.",
-          impact: "High Mobile Velocity",
-          tags: ["Bilingual", "WebP Optimized", "Fast"],
+            "An ultra-fast institutional sports platform uniting a dark-mode Match Center, live countdowns, league standings, discipline schedules, and youth tryout calendars.",
+          impact: "Live Match Center & Standings",
+          tags: ["Production UI", "Match Center", "Bilingual"],
           scrimClass: "from-blue-950/90 via-slate-950/50 to-transparent",
           previewVariant: "sports",
           ariaLabel:
             "National Sports Complex Portal interface architecture preview",
           problem:
-            "Multi-discipline sports complexes frequently deliver sluggish mobile experiences due to unoptimized facility photography and rigid schedule tables.",
+            "Multi-discipline municipal sports clubs frequently suffer from sluggish media-heavy pages, scattered fixtures, and rigid standings tables that break on mobile devices.",
           solution:
-            "Crafted a bilingual sports portal featuring WebP imagery, zero layout shift (CLS), and crisp schedule tables across disciplines.",
+            "Built a cohesive sports portal combining a dark-mode Match Center with live match countdowns, highlighted standings, WebP imagery, and filterable discipline timetables.",
+          citizenBenefits: [
+            "Check upcoming match countdowns, fixtures, and standings in seconds on mobile",
+            "Instant lookup of training hours by discipline, day, and age group",
+            "Ultra-fast WebP pages even on congested match-day mobile networks",
+          ],
+          institutionBenefits: [
+            "Publish fixtures, scores, and seasonal schedules from one streamlined workflow",
+            "Zero downtime and predictable low hosting footprint during match-day surges",
+            "Print-ready session lists for physical venue notice boards",
+          ],
           architectureHighlights: [
+            "Dark-mode Match Center with real-time countdown and club-highlighted standings",
             "Fast schedule lookup by sport, age group, and court",
-            "Lazy-loaded, fixed-aspect WebP venue photography",
             "Built-in Turkish & English tournament announcement support",
           ],
           deliverables: [
+            "Match Center & Standings Module",
             "Facility & Discipline Portal",
-            "Tryout & Event Calendar",
             "TR / EN Bilingual Edition",
+          ],
+          productionScreens: [
+            {
+              src: "/st/images/ui-sports-matchcenter.webp",
+              width: 1440,
+              height: 777,
+              badge: "Live Module · Match Center",
+              title: "Next-Fixture Countdown & League Standings Interface",
+              caption:
+                "Overview / Fixtures / Standings tab bar, live match countdown timer, recent result strip, and highlighted league table (all real club names and crests anonymized).",
+              alt: "Anonymized municipal sports club dark-mode match center, countdown timer, and standings table screenshot",
+            },
+          ],
+        },
+        {
+          slug: "dijital-kent-muzesi",
+          category: "Cultural Heritage & Digital Museum",
+          badge: "Anonymized Production Project",
+          title: "Digital City Museum & Cultural Archive Portal",
+          clientType: "Directorate of Culture & Social Affairs",
+          filterGroup: "culture",
+          summary:
+            "A curatorial digital city museum featuring 360° virtual tours, a chronological timeline, subtitled audio guides, and a built-in accessibility toolbar.",
+          impact: "360° Tour · Audio Guide · TR/EN",
+          tags: ["Production UI", "360° Museum", "Audio Guide & WCAG"],
+          scrimClass: "from-stone-950/90 via-stone-900/55 to-transparent",
+          previewVariant: "museum",
+          ariaLabel:
+            "Digital City Museum and Cultural Archive Portal preview",
+          problem:
+            "Local museums and historical archives often remain locked behind physical opening hours, limiting access for students, researchers, international visitors, and citizens with disabilities.",
+          solution:
+            "Crafted an editorial digital museum spanning 6 permanent galleries, a 360° historic house tour, scene-by-scene chronological narratives, a persistent audio guide with captions, and TR/EN accessibility controls.",
+          citizenBenefits: [
+            "Explore 360° museum rooms and chronological heritage stories from any device",
+            "Inclusive playback with speed-adjustable (1x) audio guide and built-in captions",
+            "One-click accessibility panel and instant TR/EN language toggle in the header",
+          ],
+          institutionBenefits: [
+            "Preserves civic history, oral narratives, and archival photography in a permanent digital inventory",
+            "24/7 cultural tourism and school-education showcase with museum-grade editorial design",
+            "Zero database exposure and minimal hosting overhead for long-term archival longevity",
+          ],
+          architectureHighlights: [
+            "6-gallery editorial navigation and scene-indexed (`01 / 05`) chronological storytelling",
+            "Persistent bottom audio-guide player with caption toggle and accessibility controls",
+            "WebP-optimized archival photography delivering fast loads without visual loss",
+          ],
+          deliverables: [
+            "Curatorial Museum Lobby & 6 Galleries",
+            "Chronological Timeline & Audio Guide Player",
+            "TR / EN & Accessibility Package",
+          ],
+          productionScreens: [
+            {
+              src: "/st/images/ui-museum-hero.webp",
+              width: 1440,
+              height: 777,
+              badge: "Museum Lobby · Hero & Audio Guide",
+              title: "Curatorial Entry Lobby, 360° Tour CTA & Persistent Audio Bar",
+              caption:
+                "6 permanent gallery tabs, TR/EN toggle, dedicated Accessibility button, 360° tour entry, and bottom audio-guide player with captions (district and institution names anonymized).",
+              alt: "Anonymized digital city museum entry lobby, accessibility toolbar, and audio guide bar screenshot",
+            },
+            {
+              src: "/st/images/ui-museum-timeline.webp",
+              width: 1440,
+              height: 785,
+              badge: "Exhibition Room · Chronological Story",
+              title: "5-Scene Chronological Archive Cards & Curatorial Reader",
+              caption:
+                "Scene-indexed historical photography cards (01–05) paired with previous/next narrative controls, period labels, and synchronized audio storytelling.",
+              alt: "Anonymized digital city museum 5-scene chronological story cards and historical archive screenshot",
+            },
+          ],
+        },
+        {
+          slug: "acik-butce-seffaflik",
+          category: "Open Government & Transparency",
+          badge: "Interactive Concept Blueprint",
+          title: "Municipal Open Budget & Strategic Plan Hub",
+          clientType: "Finance & Strategic Planning Directorate",
+          filterGroup: "transparency",
+          summary:
+            "A civic transparency dashboard presenting municipal budget allocations, execution rates, and strategic milestones with instant clarity.",
+          impact: "CSV & A4 Ready",
+          tags: ["Open Data", "Transparency", "WCAG AA"],
+          scrimClass: "from-slate-950/90 via-blue-950/55 to-transparent",
+          previewVariant: "budget",
+          ariaLabel:
+            "Municipal Open Budget and Strategic Plan Hub interface preview",
+          problem:
+            "Municipal budgets and strategic progress reports often live inside hundred-page scanned PDFs, preventing citizens and council members from quickly comparing execution across departments.",
+          solution:
+            "Designed a lightweight transparency hub with instant filtering by directorate and fiscal year, visual execution bars, and one-click CSV/A4 open-data export.",
+          citizenBenefits: [
+            "Clear visual execution bars replacing dense financial PDFs",
+            "Instant search and comparison across municipal departments and years",
+            "Downloadable open-data CSV tables for civic accountability",
+          ],
+          institutionBenefits: [
+            "Print-ready A4 summaries prepared directly for council sessions",
+            "Proactive financial transparency reducing repetitive FOI requests",
+            "Zero proprietary BI license fees with 100% institutional code ownership",
+          ],
+          architectureHighlights: [
+            "Zero-latency filtering by directorate, fiscal year, and keyword",
+            "UTF-8 BOM Excel-compatible one-click CSV open-data export",
+            "High-contrast execution bars with screen-reader metric labels",
+          ],
+          deliverables: [
+            "Open Budget & KPI Hub",
+            "CSV / A4 Reporting Module",
+            "Open-Data Publishing Template",
           ],
         },
       ],

@@ -99,7 +99,15 @@ export function SolutionsTabs({
           >
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <p className="text-xs font-semibold uppercase tracking-widest text-blue-900">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                    {activeTab.moduleCode}
+                  </span>
+                  <span className="rounded-full border border-blue-900/15 bg-blue-950/5 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-blue-900">
+                    {activeTab.deliveryEstimate}
+                  </span>
+                </div>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-blue-900">
                   {activeTab.eyebrow}
                 </p>
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">

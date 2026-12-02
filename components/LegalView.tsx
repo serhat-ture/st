@@ -3,12 +3,37 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { MotionConfig } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Sparkles } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { DICTIONARY, type Locale } from "@/lib/i18n";
 
+const PLAIN_SUMMARY: Record<
+  Locale,
+  { heading: string; points: string[] }
+> = {
+  tr: {
+    heading: "Yalın Türkçe Özeti (4 Maddede)",
+    points: [
+      "Bu site arka planda sizi takip eden reklam veya analitik çerezleri yerleştirmez.",
+      "Web sitesinde kişisel veri toplayan gizli form veya veritabanı bulunmaz.",
+      "Bizimle iletişime geçmek istediğinizde yalnızca kendi e-postanızdan info@normturk.dev adresine yazarsınız.",
+      "İstediğiniz zaman verilerinizin silinmesini veya bilgi verilmesini e-posta ile talep edebilirsiniz.",
+    ],
+  },
+  en: {
+    heading: "Plain-Language Summary (4 Key Points)",
+    points: [
+      "This website sets zero advertising, profiling, or third-party tracking cookies.",
+      "No hidden web forms or background databases store your visit.",
+      "You only share data if you choose to email info@normturk.dev from your own mail client.",
+      "You can request access, updates, or deletion of your correspondence at any time.",
+    ],
+  },
+};
+
 export function LegalView({ locale }: { locale: Locale }) {
   const copy = DICTIONARY[locale];
+  const plainSummary = PLAIN_SUMMARY[locale];
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const homeHref = locale === "tr" ? "/" : "/en";
 
@@ -25,8 +50,10 @@ export function LegalView({ locale }: { locale: Locale }) {
         />
 
         <main
+          id="main-content"
+          tabIndex={-1}
           inert={isMobileMenuOpen || undefined}
-          className="mx-auto max-w-3xl px-6 py-16 md:px-10 md:py-24"
+          className="mx-auto max-w-3xl px-6 py-16 focus:outline-none md:px-10 md:py-24"
         >
           <Link
             href={homeHref}
@@ -48,6 +75,31 @@ export function LegalView({ locale }: { locale: Locale }) {
           <p className="mt-6 text-base leading-relaxed text-slate-600">
             {copy.legal.intro}
           </p>
+
+          {/* Plain-Language Summary inspired by Dataport Leichte Sprache */}
+          <section
+            aria-label={plainSummary.heading}
+            className="mt-8 rounded-2xl border border-blue-900/15 bg-blue-950/[0.03] p-6"
+          >
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-900">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden={true} />
+              <span>{plainSummary.heading}</span>
+            </div>
+            <ul className="mt-4 space-y-2.5">
+              {plainSummary.points.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-blue-900"
+                    aria-hidden={true}
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <div className="mt-12 space-y-8 border-t border-slate-200 pt-10">
             {copy.legal.sections.map((section) => (

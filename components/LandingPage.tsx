@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { ArchitectureComparison } from "@/components/ArchitectureComparison";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { DigitalReadinessQuiz } from "@/components/DigitalReadinessQuiz";
 import { HeroPreview } from "@/components/HeroPreview";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { MarqueeStrip } from "@/components/MarqueeStrip";
@@ -114,17 +115,39 @@ const CASE_STUDY_IMAGES: Record<CaseStudyCopy["previewVariant"], string> = {
   employment: "/st/images/case-employment.webp",
   nursery: "/st/images/case-nursery.webp",
   sports: "/st/images/case-sports.webp",
+  budget: "/st/images/case-budget.webp",
+  museum: "/st/images/case-museum.webp",
 };
+
+type CaseFilterKey = "all" | CaseStudyCopy["filterGroup"];
 
 export function LandingPage({ locale }: { locale: Locale }) {
   const copy = DICTIONARY[locale];
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [caseFilter, setCaseFilter] = useState<CaseFilterKey>("all");
 
   const getCaseHref = (slug: string) =>
     locale === "tr" ? `/vaka/${slug}` : `/en/case/${slug}`;
 
   const legalHref = locale === "tr" ? "/kvkk" : "/en/privacy";
   const briefHref = locale === "tr" ? "/kurumsal-ozet" : "/en/executive-brief";
+  const trustHref = locale === "tr" ? "/guven-merkezi" : "/en/trust-center";
+  const trustButtonLabel =
+    locale === "tr" ? "Güven Merkezi" : "Trust Center";
+
+  const visibleCases =
+    caseFilter === "all"
+      ? copy.caseStudies.items
+      : copy.caseStudies.items.filter((item) => item.filterGroup === caseFilter);
+
+  const caseFilterOptions: { key: CaseFilterKey; label: string }[] = [
+    { key: "all", label: copy.caseStudies.filterLabels.all },
+    { key: "municipality", label: copy.caseStudies.filterLabels.municipality },
+    { key: "culture", label: copy.caseStudies.filterLabels.culture },
+    { key: "sports", label: copy.caseStudies.filterLabels.sports },
+    { key: "education", label: copy.caseStudies.filterLabels.education },
+    { key: "transparency", label: copy.caseStudies.filterLabels.transparency },
+  ];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -138,7 +161,12 @@ export function LandingPage({ locale }: { locale: Locale }) {
           setIsMobileMenuOpen={setIsMobileMenuOpen}
         />
 
-        <main inert={isMobileMenuOpen || undefined}>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          inert={isMobileMenuOpen || undefined}
+          className="focus:outline-none"
+        >
           {/* ============================================================== */}
           {/* 1. HERO SECTION                                                */}
           {/* ============================================================== */}
@@ -251,6 +279,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
           <MarqueeStrip
             label={copy.institutionStrip.label}
             items={copy.institutionStrip.items}
+            locale={locale}
           />
 
           {/* ============================================================== */}
@@ -608,8 +637,35 @@ export function LandingPage({ locale }: { locale: Locale }) {
                 </p>
               </motion.div>
 
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-                {copy.caseStudies.items.map((study) => (
+              {/* Multi-tag Case Study Filter (Abraxas-inspired quick filtering) */}
+              <div
+                role="group"
+                aria-label={copy.caseStudies.eyebrow}
+                className="mb-8 flex flex-wrap items-center gap-2"
+              >
+                {caseFilterOptions.map((opt) => {
+                  const isActive = caseFilter === opt.key;
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setCaseFilter(opt.key)}
+                      className={cn(
+                        "rounded-xl border px-4 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900",
+                        isActive
+                          ? "border-slate-900 bg-slate-900 text-white"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                      )}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                {visibleCases.map((study) => (
                   <motion.article
                     key={study.slug}
                     variants={sectionRevealVariants}
@@ -634,9 +690,15 @@ export function LandingPage({ locale }: { locale: Locale }) {
                           />
                         </div>
 
-                        {/* Concept Study Badge */}
-                        <span className="absolute left-3.5 top-3.5 rounded-full border border-white/25 bg-slate-950/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
-                          {study.badge}
+                        {/* Case Badge (distinguishing real anonymized builds vs concept blueprints) */}
+                        <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                          {study.productionScreens && (
+                            <span
+                              aria-hidden="true"
+                              className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                            />
+                          )}
+                          <span>{study.badge}</span>
                         </span>
 
                         <div
@@ -870,7 +932,12 @@ export function LandingPage({ locale }: { locale: Locale }) {
           </section>
 
           {/* ============================================================== */}
-          {/* 11. CLOSING CTA BAND                                           */}
+          {/* 11. DİJİTAL STANDART ÖZ-DEĞERLENDİRME / READINESS CHECKUP     */}
+          {/* ============================================================== */}
+          <DigitalReadinessQuiz locale={locale} />
+
+          {/* ============================================================== */}
+          {/* 12. CLOSING CTA BAND                                           */}
           {/* ============================================================== */}
           <section className="bg-white py-20 md:py-24">
             <div className="mx-auto max-w-7xl px-6 md:px-10">
@@ -939,8 +1006,20 @@ export function LandingPage({ locale }: { locale: Locale }) {
                       size="lg"
                       className="h-12 rounded-xl border-slate-700 bg-slate-900/70 px-5 text-sm font-medium text-slate-200 hover:border-slate-600 hover:bg-slate-900 hover:text-white"
                     >
-                      <Link href={legalHref}>
+                      <Link href={trustHref}>
                         <ShieldCheck className="h-4 w-4" aria-hidden={true} />
+                        <span>{trustButtonLabel}</span>
+                      </Link>
+                    </Button>
+
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="lg"
+                      className="h-12 rounded-xl border-slate-700 bg-slate-900/70 px-5 text-sm font-medium text-slate-200 hover:border-slate-600 hover:bg-slate-900 hover:text-white"
+                    >
+                      <Link href={legalHref}>
+                        <Lock className="h-4 w-4" aria-hidden={true} />
                         <span>{copy.closingCta.secondaryCta}</span>
                       </Link>
                     </Button>

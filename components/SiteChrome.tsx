@@ -188,8 +188,18 @@ export function SiteHeader({
     }
   };
 
+  const skipToContentLabel =
+    locale === "tr" ? "İçeriğe Atla" : "Skip to main content";
+
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-slate-950 focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      >
+        {skipToContentLabel}
+      </a>
+
       <div
         ref={topSentinelRef}
         aria-hidden="true"
@@ -200,7 +210,7 @@ export function SiteHeader({
         className={cn(
           "sticky top-0 z-50 w-full transition-colors duration-300",
           isScrolled || isMobileMenuOpen || isSubpage
-            ? "border-b border-slate-200/60 bg-white/80 backdrop-blur-md shadow-[0_1px_24px_-12px_rgba(15,23,42,0.12)]"
+            ? "border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-[0_1px_24px_-12px_rgba(15,23,42,0.12)]"
             : "border-b border-transparent bg-transparent"
         )}
       >
@@ -444,6 +454,17 @@ export function SiteFooter({
   const copy = DICTIONARY[locale];
   const legalHref = locale === "tr" ? "/kvkk" : "/en/privacy";
   const briefHref = locale === "tr" ? "/kurumsal-ozet" : "/en/executive-brief";
+  const trustHref = locale === "tr" ? "/guven-merkezi" : "/en/trust-center";
+  const a11yHref = locale === "tr" ? "/erisilebilirlik" : "/en/accessibility";
+  const trustLabel = locale === "tr" ? "Güven Merkezi" : "Trust Center";
+  const a11yLabel =
+    locale === "tr" ? "Erişilebilirlik Beyanı" : "Accessibility";
+  const securityLabel =
+    locale === "tr" ? "Güvenlik Bildirimi" : "Report Security Issue";
+  const securitySubject =
+    locale === "tr"
+      ? "NormTürk Güvenlik Bildirimi"
+      : "NormTürk Security Disclosure";
 
   return (
     <footer
@@ -477,7 +498,25 @@ export function SiteFooter({
               <MapPin className="h-4 w-4 text-slate-500" aria-hidden={true} />
               <span>{copy.footer.location}</span>
             </div>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
+              <Link
+                href={trustHref}
+                className="text-xs font-medium text-blue-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                {trustLabel}
+              </Link>
+              <span aria-hidden="true" className="text-slate-700">
+                ·
+              </span>
+              <Link
+                href={a11yHref}
+                className="text-xs font-medium text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                {a11yLabel}
+              </Link>
+              <span aria-hidden="true" className="text-slate-700">
+                ·
+              </span>
               <Link
                 href={briefHref}
                 className="text-xs font-medium text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline"
@@ -493,6 +532,17 @@ export function SiteFooter({
               >
                 {copy.footer.legalLinkLabel}
               </Link>
+              <span aria-hidden="true" className="text-slate-700">
+                ·
+              </span>
+              <a
+                href={`mailto:info@normturk.dev?subject=${encodeURIComponent(
+                  securitySubject
+                )}`}
+                className="text-xs font-medium text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                {securityLabel}
+              </a>
             </div>
           </div>
         </div>

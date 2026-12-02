@@ -1,5 +1,6 @@
 import React from "react";
-import { CheckCircle2, XCircle } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2, Code2, Rocket, XCircle } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 
 interface ComparisonRow {
@@ -18,6 +19,12 @@ const COMPARISON_COPY: Record<
     legacyHeading: string;
     normturkHeading: string;
     rows: ComparisonRow[];
+    lockInTitle: string;
+    lockInBody: string;
+    trustCta: string;
+    pilotTitle: string;
+    pilotBody: string;
+    pilotBadge: string;
   }
 > = {
   tr: {
@@ -65,6 +72,14 @@ const COMPARISON_COPY: Record<
           "6698 KVKK uyumlu sıfır izleyici yaklaşımı; alan adı ve kaynak kod %100 kurumda.",
       },
     ],
+    lockInTitle: "Kilitlenmeme & %100 Kaynak Kod Sahipliği Garantisi",
+    lockInBody:
+      "Açık web standartları ve tam depo devriyle alan adı, kod ve tüm görsel varlıklar kurumunuzun mülkiyetinde kalır.",
+    trustCta: "Güven Merkezini İncele",
+    pilotTitle: "İlçe Belediyeleri & Yerel Kulüpler İçin Hızlı Pilot",
+    pilotBody:
+      "Bütçesi ve zamanı sınırlı kurumlar için tek çekirdek modülle 2–3 haftada yayına alınan öngörülebilir başlangıç katmanı.",
+    pilotBadge: "2–3 Hafta Pilot",
   },
   en: {
     eyebrow: "Architecture Comparison",
@@ -111,6 +126,14 @@ const COMPARISON_COPY: Record<
           "GDPR & KVKK-ready zero-tracker setup; 100% domain and source code ownership.",
       },
     ],
+    lockInTitle: "Zero Vendor Lock-In & 100% Code Ownership",
+    lockInBody:
+      "Built on open standards with complete repository handover—your domain, code, and assets always belong to your institution.",
+    trustCta: "Explore Trust Center",
+    pilotTitle: "Rapid Pilot Tier for District Bodies & Clubs",
+    pilotBody:
+      "A focused, predictable entry package launching one core module in 2–3 weeks for leaner public budgets.",
+    pilotBadge: "2–3 Week Pilot",
   },
 };
 
@@ -189,6 +212,47 @@ export function ArchitectureComparison({ locale }: { locale: Locale }) {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Zero Lock-In & Rapid Pilot Guarantee Strip (Systematic / Entr'ouvert / Gobierto inspired) */}
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-[#FAFAFA] p-6">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-900">
+                <Code2 className="h-4 w-4" aria-hidden={true} />
+                <h3>{copy.lockInTitle}</h3>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {copy.lockInBody}
+              </p>
+            </div>
+            <div className="mt-4">
+              <Link
+                href={locale === "tr" ? "/guven-merkezi" : "/en/trust-center"}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 transition-colors hover:text-blue-900"
+              >
+                <span>{copy.trustCta}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden={true} />
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-950 p-6 text-white">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-300">
+                  <Rocket className="h-4 w-4" aria-hidden={true} />
+                  <h3>{copy.pilotTitle}</h3>
+                </div>
+                <span className="rounded-full border border-blue-400/30 bg-blue-950/70 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-200">
+                  {copy.pilotBadge}
+                </span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                {copy.pilotBody}
+              </p>
+            </div>
           </div>
         </div>
       </div>

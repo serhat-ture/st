@@ -52,7 +52,8 @@
 }
 
 .marquee-container:hover .animate-marquee,
-.marquee-container:focus-within .animate-marquee {
+.marquee-container:focus-within .animate-marquee,
+.marquee-paused .animate-marquee {
   animation-play-state: paused;
 }
 
