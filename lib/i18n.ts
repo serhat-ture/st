@@ -663,25 +663,25 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "kres-akademi-agi",
           category: "Eğitim & Kurumsal Yönetim",
-          badge: "İnteraktif Mimari Konsept",
+          badge: "Anonimleştirilmiş Gerçek Proje",
           title: "Belediye Kreş & Akademi Ağı",
-          clientType: "Eğitim Hizmetleri Daire Başkanlığı",
+          clientType: "İlçe Belediyesi Kreş ve Gündüz Bakımevleri",
           filterGroup: "education",
           summary:
-            "Çok şubeli belediye kreş ve etüt merkezleri için kontenjan takibi, şube rehberi ve şeffaf ön kayıt bilgilendirme arayüzü.",
-          impact: "0.4s FCP Hedefli",
-          tags: ["Çok Şubeli", "KVKK", "Erişilebilir"],
+            "Çok şubeli belediye kreşleri için kontenjan takibi, şube haritası, günlük eğitim/beslenme akış programı ve WCAG 2.2 AA uyumlu veli bilgilendirme portalı.",
+          impact: "Günlük Akış & Çok Şubeli Rehber",
+          tags: ["Gerçek Proje", "Günlük Akış", "KVKK"],
           scrimClass: "from-slate-950/90 via-slate-900/50 to-transparent",
           previewVariant: "nursery",
           ariaLabel: "Kreş ve Akademi Ağı arayüz mimarisi önizlemesi",
           problem:
-            "Onlarca şubesi bulunan kreş ve akademi ağlarında veliler şube kapasitesi, yaş grubu kriterleri ve gerekli belgeler için dağınık PDF dosyaları arasında kaybolmaktadır.",
+            "Onlarca şubesi bulunan kreş ve akademi ağlarında veliler şube kapasitesi, yaş grubu kriterleri, günlük beslenme/atölye saatleri ve gerekli belgeler için dağınık PDF dosyaları arasında kaybolmaktadır.",
           solution:
-            "Tüm şubeleri tek bir okunaklı arayüzde toplayan, yaş grubu ve mahalle bazlı rehberlik sunan sadeleştirilmiş bir veli bilgilendirme mimarisi tasarlandı.",
+            "Tüm şubeleri tek bir sıcak, erişilebilir ve yüksek okunaklı arayüzde toplayan; sabah/öğle/ikindi günlük zaman akışı, şube rehberi ve mahalle bazlı kontenjan filtrelemesi sunan bir veli portalı geliştirildi.",
           citizenBenefits: [
+            "Sabah, öğle beslenme ve ikindi atölye evreleriyle çocuğun günlük akışını saat saat inceleme",
             "Mahalle ve yaş grubuna göre açık kontenjanları saniyeler içinde karşılaştırma",
-            "Ağır PDF indirmeden mobilde net evrak listesi ve kayıt takvimi görme",
-            "Aile gizliliğini koruyan izleyici çerezsiz güvenli gezinme",
+            "Aile gizliliğini koruyan izleyici çerezsiz ve erişilebilir güvenli gezinme",
           ],
           institutionBenefits: [
             "Kayıt dönemlerinde çağrı merkezi ve şube telefon yükünde belirgin azalma",
@@ -689,14 +689,36 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
             "Doluluk oranlarının şeffaf ve yazdırılabilir tablo olarak paylaşılması",
           ],
           architectureHighlights: [
-            "Şube bazlı kapasite, yaş aralığı ve ulaşım bilgisi kartları",
-            "Ön kayıt takvimi ve adım adım evrak kontrol listesi",
-            "Üçüncü parti çerez içermeyen, veli gizliliğini koruyan yayın yapısı",
+            "Sabah / Öğle Beslenme / İkindi Atölye fazlarına ayrılmış kronolojik Günlük Akış zaman çizelgesi",
+            "Şube bazlı kapasite, yaş aralığı, harita ve evrak kontrol listesi modülleri",
+            "WCAG 2.2 AA erişilebilirlik standartları ve çerezsiz veli gizliliği koruması",
           ],
           deliverables: [
-            "Şube & Kontenjan Rehberi",
-            "Dönem Takvimi Modülü",
-            "Veli Bilgilendirme Arayüzü",
+            "Kurumsal Kreş Vitrini & Şube Rehberi",
+            "Günlük Akış & Beslenme Zaman Çizelgesi",
+            "WCAG Erişilebilirlik & Veli Rehberi",
+          ],
+          productionScreens: [
+            {
+              src: "/st/images/ui-nursery-hero.webp",
+              width: 1024,
+              height: 493,
+              badge: "Veli Portalı · Giriş & Şubeler",
+              title: "Sıcak Kurumsal Vitrin, Şube Menüsü ve Veli Yönlendirmesi",
+              caption:
+                "Şubelerimiz, Kurumsal, İmkânlarımız, Öğretmenlerimiz, Galeri ve S.S.S. başlıklarıyla velilerin aradığı bilgiye ilk ekranda ulaştığı sıcak tasarım (kurum adı ve logosu anonimleştirilmiştir).",
+              alt: "Anonimleştirilmiş belediye kreş ve gündüz bakımevleri ana sayfa giriş arayüzü ekran görüntüsü",
+            },
+            {
+              src: "/st/images/ui-nursery-schedule.webp",
+              width: 1024,
+              height: 487,
+              badge: "Eğitim Akışı · Günlük Program",
+              title: "3 Fazlı Günlük Akış Zaman Çizelgesi & Diyetisyen Öğün Takibi",
+              caption:
+                "Sabah Evresi (08:30–12:00), Öğle Beslenme & Dinlenme (12:00–14:30) ve İkindi Atölye & Oyun (14:30–17:30) fazlarını kartlar ve saatlik zaman çizelgesiyle sunan canlı ekran.",
+              alt: "Anonimleştirilmiş belediye kreşi günlük akış programı zaman çizelgesi arayüzü ekran görüntüsü",
+            },
           ],
         },
         {
@@ -798,16 +820,6 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
               caption:
                 "6 kalıcı galeri üst navigasyonu, TR/EN dil seçici, özel Erişilebilirlik düğmesi, 360° sanal tur çağrısı ve altyazı/hız kontrollü sesli rehber barı (ilçe ve kurum adları anonimleştirilmiştir).",
               alt: "Anonimleştirilmiş dijital kent müzesi giriş lobisi, erişilebilirlik paneli ve sesli rehber oynatıcısı ekran görüntüsü",
-            },
-            {
-              src: "/st/images/ui-museum-timeline.webp",
-              width: 1440,
-              height: 785,
-              badge: "Sergi Odası · Kronolojik Anlatı",
-              title: "5 Sahnelik Kronolojik Hikâye Kartları & Arşiv Okuma Alanı",
-              caption:
-                "Tarihi arşiv fotoğraflarını sahne bazlı (01–05) gezinme kontrolleri, dönem etiketleri ve senkron sesli anlatımla birleştiren etkileşimli sergi görünümü.",
-              alt: "Anonimleştirilmiş dijital kent müzesi 5 sahnelik kronolojik anlatı kartları ve tarihi arşiv ekran görüntüsü",
             },
           ],
         },
@@ -1402,25 +1414,25 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           slug: "kres-akademi-agi",
           category: "Education & Institutional Management",
-          badge: "Interactive Concept Blueprint",
+          badge: "Anonymized Production Project",
           title: "Municipal Daycare & Academy Network",
-          clientType: "Department of Educational Services",
+          clientType: "Municipal Daycare & Early Care Directorate",
           filterGroup: "education",
           summary:
-            "Quota visibility, branch directory, and transparent pre-registration guidance across multi-branch municipal daycare and study centers.",
-          impact: "0.4s FCP Target",
-          tags: ["Multi-Branch", "Privacy-First", "Accessible"],
+            "Quota visibility, multi-branch directory, daily nutrition & activity timeline, and WCAG 2.2 AA parent guidance for municipal daycare networks.",
+          impact: "Daily Flow & Multi-Branch UI",
+          tags: ["Production UI", "Daily Timeline", "GDPR/KVKK"],
           scrimClass: "from-slate-950/90 via-slate-900/50 to-transparent",
           previewVariant: "nursery",
           ariaLabel:
             "Daycare and Academy Network interface architecture preview",
           problem:
-            "Parents navigating multi-branch daycare networks often struggle with scattered PDFs for branch capacities, age brackets, and enrollment paperwork.",
+            "Parents navigating multi-branch daycare networks often struggle with scattered PDFs for branch capacities, age brackets, daily nutrition schedules, and enrollment paperwork.",
           solution:
-            "Unified all branches into a single scannable parent guide filtered by neighborhood and age group, eliminating unnecessary phone inquiries.",
+            "Unified all branches into a warm, high-readability parent portal featuring a chronological morning/midday/afternoon daily flow, branch directory, and instant age/district filtering.",
           citizenBenefits: [
+            "Inspect the child's hourly schedule across morning, mealtime, and afternoon workshops",
             "Compare open seats by district and age bracket in seconds",
-            "Read term checklists on mobile without downloading heavy PDF files",
             "Privacy-safe browsing with zero behavioral cookies or ad trackers",
           ],
           institutionBenefits: [
@@ -1429,14 +1441,36 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
             "Exportable quota snapshots for rapid directorate coordination",
           ],
           architectureHighlights: [
-            "Branch-level quota, age bracket, and transit cards",
-            "Interactive term calendar and document checklist",
-            "Zero third-party trackers protecting family privacy",
+            "Chronological Daily Flow timeline split into Morning, Midday Nutrition & Afternoon Workshop phases",
+            "Branch-level quota, age bracket, map, and document checklist cards",
+            "WCAG 2.2 AA accessibility alignment with zero family-tracking scripts",
           ],
           deliverables: [
-            "Branch & Quota Directory",
-            "Term Calendar Module",
-            "Parent Information Portal",
+            "Municipal Daycare Portal & Directory",
+            "Daily Schedule & Meal Timeline",
+            "WCAG Accessibility & Parent Guide",
+          ],
+          productionScreens: [
+            {
+              src: "/st/images/ui-nursery-hero.webp",
+              width: 1024,
+              height: 493,
+              badge: "Parent Portal · Hero & Branches",
+              title: "Warm Institutional Showcase, Branch Nav & Parent Onboarding",
+              caption:
+                "Clean top navigation (Branches, Institutional, Facilities, Educators, Gallery, FAQ) guiding parents immediately to branch guides and onboarding info (municipality name and crest anonymized).",
+              alt: "Anonymized municipal daycare and early learning portal hero screen",
+            },
+            {
+              src: "/st/images/ui-nursery-schedule.webp",
+              width: 1024,
+              height: 487,
+              badge: "Daily Curriculum · Timeline UI",
+              title: "3-Phase Daily Activity & Nutrition Timeline Interface",
+              caption:
+                "Chronological timeline highlighting Morning Phase (08:30–12:00), Midday Nutrition & Rest (12:00–14:30), and Afternoon Workshop & Play (14:30–17:30) with clear parent cards.",
+              alt: "Anonymized municipal daycare daily schedule timeline screen",
+            },
           ],
         },
         {
@@ -1540,16 +1574,6 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
               caption:
                 "6 permanent gallery tabs, TR/EN toggle, dedicated Accessibility button, 360° tour entry, and bottom audio-guide player with captions (district and institution names anonymized).",
               alt: "Anonymized digital city museum entry lobby, accessibility toolbar, and audio guide bar screenshot",
-            },
-            {
-              src: "/st/images/ui-museum-timeline.webp",
-              width: 1440,
-              height: 785,
-              badge: "Exhibition Room · Chronological Story",
-              title: "5-Scene Chronological Archive Cards & Curatorial Reader",
-              caption:
-                "Scene-indexed historical photography cards (01–05) paired with previous/next narrative controls, period labels, and synchronized audio storytelling.",
-              alt: "Anonymized digital city museum 5-scene chronological story cards and historical archive screenshot",
             },
           ],
         },
