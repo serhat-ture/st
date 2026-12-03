@@ -65,16 +65,16 @@ const COMPARISON_COPY: Record<
           "Öngörülebilir düşük altyapı maliyeti ve sıfır yama/bakım sürprizi.",
       },
       {
-        criterion: "KVKK & Kurumsal Sahiplik",
+        criterion: "KVKK & Sözleşme Sahipliği",
         legacy:
-          "Üçüncü parti çerezler ve kapalı ajans altyapısına uzun süreli bağımlılık.",
+          "Üçüncü parti çerezler ve kapalı ajans altyapısına tek taraflı bağımlılık.",
         normturk:
-          "6698 KVKK uyumlu sıfır izleyici yaklaşımı; alan adı ve kaynak kod %100 kurumda.",
+          "6698 KVKK uyumlu sıfır izleyici; yapılan anlaşmaya göre tam kod devri veya yönetilen lisans.",
       },
     ],
-    lockInTitle: "Kilitlenmeme & %100 Kaynak Kod Sahipliği Garantisi",
+    lockInTitle: "Sözleşmeye Göre Esnek Sahiplik & Kilitlenmeme Dengesi",
     lockInBody:
-      "Açık web standartları ve tam depo devriyle alan adı, kod ve tüm görsel varlıklar kurumunuzun mülkiyetinde kalır.",
+      "Alan adı ve kurumsal içerik her zaman kurumda kalır; kaynak kod devri veya yönetilen kullanım lisansı yapılan anlaşmaya göre şeffafça belirlenir.",
     trustCta: "Güven Merkezini İncele",
     pilotTitle: "İlçe Belediyeleri & Yerel Kulüpler İçin Hızlı Pilot",
     pilotBody:
@@ -85,7 +85,7 @@ const COMPARISON_COPY: Record<
     eyebrow: "Architecture Comparison",
     title: "Legacy database CMS vs. NormTürk architecture.",
     subtitle:
-      "A clear executive breakdown of traffic resilience, security exposure, mobile speed, cost, and full institutional ownership.",
+      "A clear executive breakdown of traffic resilience, security exposure, mobile speed, cost, and flexible institutional ownership.",
     criterionHeading: "Evaluation Criterion",
     legacyHeading: "Legacy CMS / Server Stack",
     normturkHeading: "NormTürk Isolated Architecture",
@@ -119,16 +119,16 @@ const COMPARISON_COPY: Record<
           "Predictable low infrastructure footprint with minimal ongoing maintenance.",
       },
       {
-        criterion: "Privacy & Code Ownership",
+        criterion: "Privacy & Contract Ownership",
         legacy:
-          "Third-party tracker scripts and vendor lock-in on proprietary agency setups.",
+          "Third-party tracker scripts and forced vendor lock-in on proprietary agency setups.",
         normturk:
-          "GDPR & KVKK-ready zero-tracker setup; 100% domain and source code ownership.",
+          "GDPR & KVKK-ready zero-tracker setup; contract-defined code handover or managed licensing.",
       },
     ],
-    lockInTitle: "Zero Vendor Lock-In & 100% Code Ownership",
+    lockInTitle: "Flexible Contracting & Zero Forced Lock-In",
     lockInBody:
-      "Built on open standards with complete repository handover—your domain, code, and assets always belong to your institution.",
+      "Domain DNS and content always stay with your institution, while source code handover or managed licensing follows your signed agreement.",
     trustCta: "Explore Trust Center",
     pilotTitle: "Rapid Pilot Tier for District Bodies & Clubs",
     pilotBody:

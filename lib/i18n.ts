@@ -849,7 +849,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           institutionBenefits: [
             "Meclis ve strateji sunumları için doğrudan A4 yazdırılabilir güncel özet",
             "CİMER ve bilgi edinme başvurularını azaltan proaktif mali şeffaflık",
-            "Sıfır lisans maliyeti ve tam kurum mülkiyetli veri yayın altyapısı",
+            "Sıfır gizli maliyet ve yapılan anlaşmaya göre esnek kurumsal sahiplik modeli",
           ],
           architectureHighlights: [
             "Müdürlük, mali yıl ve anahtar kelimeye göre sıfır gecikmeli bütçe filtreleme",
@@ -962,7 +962,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           question:
             ".gov.tr / .edu.tr / .com.tr alan adı ve kaynak kod sahipliği kurumda mı kalıyor?",
           answer:
-            "Evet. Alan adı DNS yönetimi, kaynak kod deposu ve tüm görsel varlıklar %100 kurumunuzun mülkiyetinde kalır; kapalı bir platforma veya ajansa bağımlılık oluşmaz.",
+            "Alan adı DNS yönetimi, kurumsal içerikler ve kurum verileri her zaman kurumunuzun kontrolünde kalır. Kaynak kod mülkiyeti ve lisanslama kapsamı ise yapılan sözleşmeye göre belirlenir: dileyen kurumlar için tam kaynak kod devri, bakım ve güncelleme yükünü üstlenmek istemeyen kurumlar için ise yönetilen kullanım lisansı modeli sunulur.",
         },
         {
           question:
@@ -1604,7 +1604,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           institutionBenefits: [
             "Print-ready A4 summaries prepared directly for council sessions",
             "Proactive financial transparency reducing repetitive FOI requests",
-            "Zero proprietary BI license fees with 100% institutional code ownership",
+            "Zero hidden platform fees with contract-flexible institutional ownership",
           ],
           architectureHighlights: [
             "Zero-latency filtering by directorate, fiscal year, and keyword",
@@ -1717,7 +1717,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           question:
             "Do domain (.gov / .edu / .com) and source code ownership remain with our institution?",
           answer:
-            "Yes. Domain DNS control, the complete source code repository, and all visual assets remain 100% owned by your institution with zero vendor lock-in.",
+            "Domain DNS control, institutional content, and official assets always stay under your organization’s control. Source code ownership and licensing terms are structured flexibly based on the signed agreement—offering either full repository handover for internal IT teams or a managed licensing model with ongoing maintenance.",
         },
         {
           question:

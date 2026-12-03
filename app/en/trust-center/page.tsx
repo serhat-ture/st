@@ -5,7 +5,7 @@ export const metadata = buildPageMetadata({
   locale: "en",
   title: "Trust & Compliance Center",
   description:
-    "NormTürk security, GDPR & KVKK data minimization, zero-cookie delivery, full code ownership, and responsible disclosure commitments.",
+    "NormTürk security, GDPR & KVKK data minimization, zero-cookie delivery, flexible contracting, and responsible disclosure commitments.",
   trPath: "/guven-merkezi/",
   enPath: "/en/trust-center/",
 });

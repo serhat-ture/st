@@ -73,9 +73,9 @@ const QUIZ_COPY: Record<
       },
       {
         id: "ownership",
-        label: "4. Alan adı, kaynak kod ve tüm içerik %100 kurumunuzun kontrolünde mi (kilitlenmeden)?",
+        label: "4. Alan adı DNS yönetimi ve kurumsal içerik kontrolü şeffaf biçimde kurumunuzda mı?",
         improvementTip:
-          "Açık standartlar ve tam kaynak kod devri ile kapalı CMS/ajans bağımlılığı tamamen sona erdirilebilir.",
+          "Açık standartlar ve sözleşmeye göre belirlenen kod devri veya yönetilen lisans modeliyle kontrol kurumda tutulabilir.",
       },
       {
         id: "peak",
@@ -126,9 +126,9 @@ const QUIZ_COPY: Record<
       },
       {
         id: "ownership",
-        label: "4. Do your domain, source code repository, and assets stay 100% owned by your institution?",
+        label: "4. Do your domain DNS control and institutional content remain transparently under your organization?",
         improvementTip:
-          "Open web standards and full repository handover remove proprietary vendor lock-in permanently.",
+          "Open web standards paired with contract-defined code handover or managed licensing keep control with your institution.",
       },
       {
         id: "peak",

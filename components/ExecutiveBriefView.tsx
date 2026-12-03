@@ -36,7 +36,7 @@ const BRIEF_COPY: Record<
     processHeading: "5 Adımda Öngörülebilir Teslimat (3–5 Hafta)",
     ownershipHeading: "Kurumsal Sahiplik & Mevzuat Taahhüdü",
     ownershipPoints: [
-      ".gov.tr / .edu.tr / .com.tr alan adı ve kaynak kod %100 kurum mülkiyetinde kalır.",
+      ".gov.tr / .edu.tr / .com.tr alan adı ve kurumsal içerik kurum kontrolünde kalır; kod devri veya lisanslama sözleşmeye göre belirlenir.",
       "Sıfır veritabanı saldırı yüzeyi ve sıfır üçüncü parti izleyici çerez (6698 KVKK uyumlu).",
       "WCAG 2.1 AA erişilebilirlik, Core Web Vitals 100/100 hedefi ve TR/EN çift dilli destek.",
       "Resmi sözleşme, kurumsal faturalandırma ve teslim sonrası teknik devir dokümantasyonu.",
@@ -55,7 +55,7 @@ const BRIEF_COPY: Record<
     processHeading: "5-Step Predictable Delivery (3–5 Weeks)",
     ownershipHeading: "Institutional Ownership & Compliance",
     ownershipPoints: [
-      "100% domain (.gov / .edu / .com) and source code ownership remains with your institution.",
+      "Domain (.gov / .edu / .com) and institutional content remain under your control; code handover or licensing follows the agreement.",
       "Zero database attack surface and zero third-party tracking cookies (GDPR & KVKK ready).",
       "WCAG 2.1 AA accessibility, 100/100 Core Web Vitals target, and built-in TR/EN support.",
       "Formal institutional contracting, invoicing, and full technical handover documentation.",

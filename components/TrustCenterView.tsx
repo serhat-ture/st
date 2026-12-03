@@ -51,9 +51,9 @@ const TRUST_COPY: Record<
   tr: {
     backHomeLabel: "Ana Sayfaya Dön",
     eyebrow: "Kurumsal Güven & Uyumluluk Merkezi",
-    title: "Denetlenebilir güvenlik, sıfır veri riski ve tam kurumsal sahiplik.",
+    title: "Denetlenebilir güvenlik, sıfır veri riski ve şeffaf sözleşme modelleri.",
     subtitle:
-      "Kamu kurumları, belediyeler, eğitim ağları ve spor kulüplerinin teknik değerlendirme ve mevzuat inceleme süreçleri için tüm güvenlik, gizlilik ve sahiplik taahhütlerimiz tek sayfada.",
+      "Kamu kurumları, belediyeler, eğitim ağları ve spor kulüplerinin teknik değerlendirme ve mevzuat inceleme süreçleri için tüm güvenlik, gizlilik ve sözleşme taahhütlerimiz tek sayfada.",
     updatedAt: "Son güncelleme: Aralık 2026",
     statusBadge: "0 Veritabanı · 0 İzleyici Çerez",
     pillars: [
@@ -83,14 +83,14 @@ const TRUST_COPY: Record<
       },
       {
         icon: "ownership",
-        badge: "Kilitlenmeme Garantisi",
-        title: "%100 Kurumsal Sahiplik",
+        badge: "Sözleşmeye Göre Esnek",
+        title: "Kurumsal Sahiplik & Lisans Seçenekleri",
         summary:
-          "Alan adı, kaynak kod ve tüm görsel varlıklar kapalı bir sisteme değil kurumunuza aittir.",
+          "Alan adı ve kurumsal içerik her zaman kurumda kalır; kod ve lisans modeli anlaşmaya göre şekillenir.",
         checks: [
-          ".gov.tr, .edu.tr, .com.tr alan adı ve DNS yönetimi kurum kontrolünde kalır.",
-          "Tam kaynak kod deposu ve teknik devir dokümantasyonu teslim edilir.",
-          "Açık web standartları sayesinde ajans veya platform bağımlılığı oluşmaz.",
+          ".gov.tr, .edu.tr, .com.tr alan adı, DNS yönetimi ve içerikler kurum kontrolünde kalır.",
+          "Sözleşmeye göre tam kaynak kod devri veya yönetilen kullanım lisansı tercih edilebilir.",
+          "Açık web standartları sayesinde kapalı bir platforma zorunlu bağımlılık oluşmaz.",
         ],
       },
       {
@@ -124,9 +124,9 @@ const TRUST_COPY: Record<
         note: "Salt okunur önceden derlenmiş yayın",
       },
       {
-        label: "Kurumsal Devir",
-        value: "%100 Kod Mülkiyeti",
-        note: "Resmi sözleşme ve teknik teslimat",
+        label: "Sahiplik & Devir",
+        value: "Sözleşmeye Göre Esnek",
+        note: "Tam kod devri veya yönetilen lisans",
       },
     ],
     disclosureHeading: "Sorumlu Güvenlik Bildirimi (Responsible Disclosure)",
@@ -142,9 +142,9 @@ const TRUST_COPY: Record<
   en: {
     backHomeLabel: "Return to Home",
     eyebrow: "Institutional Trust & Compliance Center",
-    title: "Auditable security, zero data risk, and complete institutional ownership.",
+    title: "Auditable security, zero data risk, and transparent contracting models.",
     subtitle:
-      "All security, privacy, accessibility, and code-ownership commitments gathered on one clear page for procurement teams and public-sector IT reviewers.",
+      "All security, privacy, accessibility, and flexible ownership commitments gathered on one clear page for procurement teams and public-sector IT reviewers.",
     updatedAt: "Last updated: December 2026",
     statusBadge: "0 Databases · 0 Tracking Cookies",
     pillars: [
@@ -174,14 +174,14 @@ const TRUST_COPY: Record<
       },
       {
         icon: "ownership",
-        badge: "Zero Vendor Lock-In",
-        title: "100% Institutional Ownership",
+        badge: "Flexible Contracting",
+        title: "Institutional Control & Licensing Options",
         summary:
-          "Your domain, source code repository, and media assets remain fully owned by your organization.",
+          "Domain DNS and content always stay with your institution; code handover or licensing follows the agreement.",
         checks: [
-          "Full DNS and domain control (.gov, .edu, .com) stays with your team.",
-          "Complete repository handover and technical documentation upon launch.",
-          "Built on open web standards with zero proprietary platform lock-in.",
+          "Full DNS, domain (.gov, .edu, .com), and content control stays with your team.",
+          "Supports either full source-code handover or managed licensing per agreement terms.",
+          "Built on open web standards to avoid mandatory proprietary platform lock-in.",
         ],
       },
       {
@@ -215,9 +215,9 @@ const TRUST_COPY: Record<
         note: "Read-only pre-compiled delivery architecture",
       },
       {
-        label: "Handover",
-        value: "100% Code Ownership",
-        note: "Formal contracting and technical documentation",
+        label: "Handover & Model",
+        value: "Contract-Defined",
+        note: "Full code handover or managed license",
       },
     ],
     disclosureHeading: "Responsible Security Disclosure",
