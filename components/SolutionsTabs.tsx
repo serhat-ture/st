@@ -35,7 +35,7 @@ export function SolutionsTabs({
   return (
     <section
       id="cozumler"
-      className="scroll-mt-20 bg-[#F8FAFC] py-24 md:py-28"
+      className="scroll-mt-20 bg-white py-20 md:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">

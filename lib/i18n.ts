@@ -308,10 +308,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       closeMenuLabel: "Menüyü Kapat",
       ctaLabel: "İletişime Geç",
       navItems: [
-        { label: "Hizmetler", href: "#hizmetler" },
-        { label: "Çözümler", href: "#cozumler" },
-        { label: "Süreç", href: "#surec" },
         { label: "Vaka Çalışmaları", href: "#vaka-calismalari" },
+        { label: "Çözümler", href: "#cozumler" },
+        { label: "Mimari Fark", href: "#karsilastirma" },
+        { label: "Süreç", href: "#surec" },
         { label: "Ekibimiz", href: "#hakkimizda" },
       ],
     },
@@ -941,34 +941,23 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           question: "KVKK ve veri güvenliği uyumu nasıl sağlanıyor?",
           answer:
-            "Kurduğumuz web vitrinleri veritabanı oturumu, gereksiz analitik çerezleri veya üçüncü parti izleme betikleri barındırmaz. İletişim yalnızca kurumunuzun kendi e-posta adresi üzerinden gerçekleşir; böylece ziyaretçi verisi dış sunuculara aktarılmaz.",
+            "Kurduğumuz web portalları veritabanı oturumu, reklam çerezi veya üçüncü parti izleme betiği barındırmaz. İletişim yalnızca kurumunuzun kendi e-posta adresi üzerinden yürütülür.",
         },
         {
           question: "İçerik güncellemeleri (duyuru, ilan, takvim) nasıl yapılır?",
           answer:
-            "Kurum yapınıza göre iki model sunuyoruz: Teknik ekip doğrudan sürüm kontrollü yapılandırma üzerinden güncelleme yapabilir ya da NormTürk destek paketi kapsamında gönderdiğiniz duyuru ve takvimler aynı iş günü içinde yayına alınır.",
+            "Teknik ekibiniz sürüm kontrollü yapı üzerinden doğrudan güncelleme yapabilir ya da destek paketi kapsamında gönderdiğiniz duyurular aynı iş günü içinde yayına alınır.",
         },
         {
           question: "Ortalama bir kurumsal projenin teslim süresi nedir?",
           answer:
-            "Kapsama bağlı olarak tek merkezli bir kurumsal vitrin veya istihdam portalı 3–5 hafta içinde keşiften canlı yayına kadar tamamlanır.",
-        },
-        {
-          question: "Yayın sonrası bakım, hız ve erişilebilirlik desteği veriyor musunuz?",
-          answer:
-            "Evet. Teslimat sonrasında periyodik Core Web Vitals kontrolleri, içerik güncellemeleri ve yeni modül eklemeleri için kurumsal bakım ve destek hizmeti sağlıyoruz.",
+            "Kapsama göre tek merkezli bir kurumsal portal veya istihdam vitrini 3–5 hafta içinde keşiften canlı yayına tamamlanır.",
         },
         {
           question:
             ".gov.tr / .edu.tr / .com.tr alan adı ve kaynak kod sahipliği kurumda mı kalıyor?",
           answer:
-            "Alan adı DNS yönetimi, kurumsal içerikler ve kurum verileri her zaman kurumunuzun kontrolünde kalır. Kaynak kod mülkiyeti ve lisanslama kapsamı ise yapılan sözleşmeye göre belirlenir: dileyen kurumlar için tam kaynak kod devri, bakım ve güncelleme yükünü üstlenmek istemeyen kurumlar için ise yönetilen kullanım lisansı modeli sunulur.",
-        },
-        {
-          question:
-            "Kurumsal sözleşme, faturalandırma ve teslim sonrası devir süreci nasıl işliyor?",
-          answer:
-            "Tüm çalışmalar kapsam, teslim takvimi ve gizlilik hükümlerini içeren kurumsal sözleşme ve resmi fatura ile yürütülür. Teslimatta kurum bilgi işlem ekibine teknik devir dokümantasyonu ve kısa bir aktarım oturumu sunulur.",
+            "Alan adı DNS yönetimi ve kurumsal içerikler her zaman kurumunuzda kalır. Kaynak kod devri veya yönetilen kullanım lisansı yapılan sözleşmeye göre esnek biçimde belirlenir.",
         },
       ],
     },
@@ -1058,10 +1047,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       closeMenuLabel: "Close menu",
       ctaLabel: "Get in Touch",
       navItems: [
-        { label: "Services", href: "#hizmetler" },
-        { label: "Solutions", href: "#cozumler" },
-        { label: "Process", href: "#surec" },
         { label: "Case Studies", href: "#vaka-calismalari" },
+        { label: "Solutions", href: "#cozumler" },
+        { label: "Comparison", href: "#karsilastirma" },
+        { label: "Process", href: "#surec" },
         { label: "Team", href: "#hakkimizda" },
       ],
     },
@@ -1696,34 +1685,23 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         {
           question: "How is GDPR & KVKK privacy compliance ensured?",
           answer:
-            "Our institutional showcases operate without database sessions, intrusive analytics cookies, or third-party trackers. Inquiries are sent directly via your official institutional email address, keeping personal data out of third-party form servers.",
+            "Our portals run without database sessions, ad cookies, or third-party trackers. Inquiries go directly to your official institutional email address.",
         },
         {
           question: "How are announcements, job postings, and schedules updated?",
           answer:
-            "We offer two models: your technical staff can update version-controlled content directly, or our team publishes your announcements and calendar updates within the same business day under a support plan.",
+            "Your technical team can update version-controlled content directly, or our team publishes your updates within the same business day under a support plan.",
         },
         {
           question: "What is the typical delivery timeline?",
           answer:
-            "Depending on scope, a single-institution showcase or employment portal is delivered from discovery to production launch within 3 to 5 weeks.",
-        },
-        {
-          question: "Do you provide post-launch maintenance and accessibility care?",
-          answer:
-            "Yes. After launch, we provide ongoing Core Web Vitals monitoring, content updates, and modular feature additions under structured institutional support.",
+            "Depending on scope, a single-institution portal or career showcase launches from discovery to production in 3 to 5 weeks.",
         },
         {
           question:
             "Do domain (.gov / .edu / .com) and source code ownership remain with our institution?",
           answer:
-            "Domain DNS control, institutional content, and official assets always stay under your organization’s control. Source code ownership and licensing terms follow your signed agreement, offering either full repository handover for internal IT teams or a managed licensing model with ongoing maintenance.",
-        },
-        {
-          question:
-            "How do institutional contracting, invoicing, and handover work?",
-          answer:
-            "All engagements are governed by formal corporate agreements with clear milestones, confidentiality terms, and official invoicing, concluding with full technical handover documentation for your IT team.",
+            "Domain DNS control and institutional content always stay with your organization. Source code handover or managed licensing follows your signed agreement.",
         },
       ],
     },

@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandWordmark } from "@/components/BrandWordmark";
+import { ClosingTopography } from "@/components/ClosingTopography";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { DICTIONARY, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -179,27 +181,19 @@ export function SiteHeader({
           {isSubpage ? (
             <Link
               href={homeBase}
-              className="group inline-flex items-baseline gap-0.5 rounded-sm text-xl font-medium tracking-tight text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-4"
+              aria-label="NormTürk"
+              className="group inline-flex items-center rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-4"
             >
-              <span>Norm</span>
-              <span className="font-semibold text-slate-900">Türk</span>
-              <span
-                aria-hidden="true"
-                className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-900"
-              />
+              <BrandWordmark variant="light" />
             </Link>
           ) : (
             <a
               href="#top"
+              aria-label="NormTürk"
               onClick={handleLogoClick}
-              className="group inline-flex items-baseline gap-0.5 rounded-sm text-xl font-medium tracking-tight text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-4"
+              className="group inline-flex items-center rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-4"
             >
-              <span>Norm</span>
-              <span className="font-semibold text-slate-900">Türk</span>
-              <span
-                aria-hidden="true"
-                className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-900"
-              />
+              <BrandWordmark variant="light" />
             </a>
           )}
 
@@ -412,9 +406,10 @@ export function SiteFooter({
     <footer
       id="iletisim"
       inert={inert || undefined}
-      className="scroll-mt-20 border-t border-slate-900 bg-slate-950 text-slate-300"
+      className="relative scroll-mt-20 overflow-hidden border-t border-slate-900 bg-slate-950 text-slate-300"
     >
-      <div className="mx-auto max-w-7xl px-6 pb-14 pt-20 md:px-10 md:pt-28">
+      {closingSlot && <ClosingTopography />}
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-14 pt-20 md:px-10 md:pt-28">
         {closingSlot ? (
           <div className="border-b border-slate-800/80 pb-16">{closingSlot}</div>
         ) : (
@@ -450,6 +445,7 @@ export function SiteFooter({
         {/* Directory & Direct Contact Row */}
         <div className="mt-12 flex flex-col justify-between gap-8 border-b border-slate-800/80 pb-10 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <BrandWordmark variant="dark" size="sm" />
             <a
               href="mailto:info@normturk.dev"
               className="inline-flex items-center gap-2 font-medium text-white transition-colors hover:text-blue-300"

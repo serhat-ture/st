@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MotionConfig } from "framer-motion";
 import { ArrowLeft, CheckCircle2, Mail, MapPin, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { DICTIONARY, type Locale } from "@/lib/i18n";
 
@@ -135,10 +136,8 @@ export function ExecutiveBriefView({ locale }: { locale: Locale }) {
                 </p>
               </div>
               <div className="shrink-0 text-left text-xs text-slate-600 sm:text-right">
-                <p className="text-lg font-bold tracking-tighter text-slate-900">
-                  NormTürk<span className="text-blue-900">.</span>
-                </p>
-                <p className="mt-1 font-medium text-slate-800">
+                <BrandWordmark variant="light" />
+                <p className="mt-1.5 font-medium text-slate-800">
                   info@normturk.dev
                 </p>
                 <p className="text-slate-500">{dict.footer.location}</p>
