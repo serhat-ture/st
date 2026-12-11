@@ -95,7 +95,7 @@ const COMPARISON_COPY: Record<
         legacy:
           "Concurrent database queries bottleneck servers, risking outages during major notices.",
         normturk:
-          "Pre-compiled Global Edge CDN delivery handles massive traffic spikes effortlessly.",
+          "Pre-compiled Global Edge CDN delivery absorbs peak traffic spikes without downtime.",
       },
       {
         criterion: "Cybersecurity & Plugin Surface",
@@ -144,19 +144,19 @@ export function ArchitectureComparison({ locale }: { locale: Locale }) {
   return (
     <section
       id="karsilastirma"
-      className="scroll-mt-20 border-b border-slate-200/80 bg-white py-20 md:py-28"
+      className="scroll-mt-20 bg-white py-24 md:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-900">
+            <p className="text-[13px] font-medium text-blue-900">
               {copy.eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">
+            <h2 className="mt-2.5 text-3xl font-medium tracking-tight text-slate-900 md:text-4xl">
               {copy.title}
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-slate-500 md:text-base">
+          <p className="max-w-md text-base leading-relaxed text-slate-600">
             {copy.subtitle}
           </p>
         </div>

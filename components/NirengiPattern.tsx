@@ -8,18 +8,16 @@ interface NirengiPatternProps {
 
 /**
  * Signature NormTürk geodetic triangulation ("nirengi") backdrop motif.
- * Purely decorative hairline geometry with Ankara's subtle coordinate marker.
+ * Purely decorative hairline geometry without text or coordinates.
  */
 export function NirengiPattern({
   variant = "light",
   className,
 }: NirengiPatternProps) {
   const strokeColor =
-    variant === "dark" ? "rgba(148, 163, 184, 0.16)" : "rgba(30, 58, 138, 0.08)";
+    variant === "dark" ? "rgba(148, 163, 184, 0.14)" : "rgba(30, 58, 138, 0.07)";
   const accentColor =
-    variant === "dark" ? "rgba(96, 165, 250, 0.45)" : "rgba(30, 58, 138, 0.28)";
-  const textColor =
-    variant === "dark" ? "rgba(148, 163, 184, 0.35)" : "rgba(100, 116, 139, 0.38)";
+    variant === "dark" ? "rgba(96, 165, 250, 0.35)" : "rgba(30, 58, 138, 0.22)";
 
   return (
     <svg
@@ -79,18 +77,6 @@ export function NirengiPattern({
           <line x1="0" y1="-6" x2="0" y2="6" />
         </g>
       ))}
-
-      {/* Ankara reference coordinate notation */}
-      <text
-        x="965"
-        y="394"
-        fill={textColor}
-        fontSize="10"
-        fontFamily="ui-monospace, SFMono-Regular, monospace"
-        letterSpacing="1.6"
-      >
-        39°55&apos;N · 32°51&apos;E
-      </text>
     </svg>
   );
 }

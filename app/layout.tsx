@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://serhat-ture.github.io/st/"),
   title: {
-    default: "NormTürk — Kurumlar İçin Yeni Nesil Dijital Standartlar",
+    default: "NormTürk: Kamu ve Kurumlar İçin Web Mimarileri",
     template: "%s | NormTürk",
   },
   description:

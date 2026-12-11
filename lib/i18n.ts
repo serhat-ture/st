@@ -293,7 +293,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       copyEmailAriaLabel: "info@normturk.dev adresini panoya kopyala",
     },
     meta: {
-      title: "NormTürk — Kurumlar İçin Yeni Nesil Dijital Standartlar",
+      title: "NormTürk: Kamu ve Kurumlar İçin Web Mimarileri",
       description:
         "Belediyeler, resmi kurumlar, eğitim kurumları ve spor kulüpleri için güvenli, KVKK uyumlu, yüksek performanslı kurumsal web mimarileri.",
       ogLocale: "tr_TR",
@@ -316,14 +316,14 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       ],
     },
     hero: {
-      eyebrow: "Kamu, Eğitim ve Spor Kurumları İçin Kurumsal Web Mimarisi",
-      headlineStart: "Kurumlar İçin Yeni Nesil",
-      headlineAccent: "Dijital Standartlar.",
+      eyebrow: "Belediye, Eğitim ve Spor Kurumları İçin Web Mimarisi",
+      headlineStart: "Kamu kurumları için",
+      headlineAccent: "yüksek hızlı web portalları.",
       subtitle:
-        "Belediyeler, eğitim kurumları ve organizasyonlar için güvenli, KVKK uyumlu, sıfır veritabanı riski taşıyan premium web mimarileri tasarlıyor ve inşa ediyoruz.",
+        "Belediyeler, kreş ağları, spor tesisleri ve kültürel kurumlar için 6698 KVKK uyumlu, sıfır veritabanı riski taşıyan kurumsal web arayüzleri inşa ediyoruz.",
       primaryCta: "Kurumsal Teklif Al",
       primaryCtaSubject: "NormT%C3%BCrk%20Kurumsal%20Mimari%20Talebi",
-      secondaryCta: "Mimariyi İncele",
+      secondaryCta: "Vakaları İncele",
       specs: [
         { label: "Kurum Odağı", value: "Kamu & Eğitim" },
         { label: "Ölçek Hedefi", value: "Yüksek Trafik" },
@@ -1033,7 +1033,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       legalLinkLabel: "KVKK Aydınlatma Metni",
       briefLinkLabel: "Kurumsal Tanıtım Föyü (PDF)",
       copyright: "© 2026 NormTürk. Tüm hakları saklıdır.",
-      subline: "Yeni Nesil Kurumsal Web Mimarileri",
+      subline: "Kurumsal Web ve Kamu Arayüz Mimarileri",
     },
   },
   en: {
@@ -1043,7 +1043,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       copyEmailAriaLabel: "Copy info@normturk.dev to clipboard",
     },
     meta: {
-      title: "NormTürk — Next-Generation Digital Standards for Institutions",
+      title: "NormTürk: Public & Institutional Web Architectures",
       description:
         "Secure, GDPR & KVKK-compliant, high-performance enterprise web architectures built for municipalities, public bodies, educational institutions, and sports clubs.",
       ogLocale: "en_US",
@@ -1067,14 +1067,14 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
     },
     hero: {
       eyebrow:
-        "Enterprise Web Architecture for Public, Education & Sports Institutions",
-      headlineStart: "Next-Generation Digital",
-      headlineAccent: "Standards for Institutions.",
+        "Web Architecture for Municipalities, Education Networks & Sports Clubs",
+      headlineStart: "High-speed web portals",
+      headlineAccent: "for public institutions.",
       subtitle:
-        "We design and engineer secure, GDPR & KVKK-compliant, zero-database-risk premium web architectures for municipalities, educational institutions, and organizations.",
+        "We design and engineer secure, GDPR & KVKK-compliant web platforms with zero database attack surface for municipalities, daycare networks, and sports venues.",
       primaryCta: "Request Proposal",
       primaryCtaSubject: "NormT%C3%BCrk%20Enterprise%20Architecture%20Inquiry",
-      secondaryCta: "Explore Architecture",
+      secondaryCta: "View Case Studies",
       specs: [
         { label: "Sector Focus", value: "Public & Edu" },
         { label: "Scale Target", value: "Peak Traffic" },
@@ -1157,7 +1157,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       eyebrow: "Solutions by Institution",
       title: "Tailored to every public dynamic.",
       subtitle:
-        "Interfaces crafted from the perspective of citizens, parents, and athletes—reducing internal support overhead.",
+        "Interfaces shaped around citizens, parents, and athletes to lower internal support overhead.",
       needsHeading: "Institutional Challenges",
       outcomesHeading: "NormTürk Architecture Outcome",
       tabs: [
@@ -1212,7 +1212,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           headline:
             "High-velocity showcases uniting discipline schedules, venue notices, and tryout calendars.",
           description:
-            "Deliver training timetables, facility guidelines, and youth academy calendars effortlessly to athletes and families.",
+            "Publish training timetables, facility guidelines, and youth academy calendars clearly for athletes and families.",
           needs: [
             "Difficulty finding seasonal schedules and court rules",
             "Slow mobile performance on media-heavy facility pages",
@@ -1331,7 +1331,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       printCaseLabel: "Print Case Study",
       galleryHeading: "Anonymized Real Production Screens",
       gallerySubtitle:
-        "Captured from real institutional builds—municipality names, club crests, and personal data have been completely anonymized under GDPR/KVKK privacy principles.",
+        "Captured from real institutional builds. Municipality names, club crests, and personal data have been completely anonymized under GDPR and KVKK privacy principles.",
       galleryPrivacyBadge: "Anonymized · 0 Personal Data",
       anchorNav: {
         overview: "Overview",
@@ -1623,7 +1623,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       eyebrow: "Corporate Team",
       title: "An Ankara-based engineering and design team.",
       lead: "NormTürk is a specialized software engineering and interface design team building high-security digital architectures for municipalities, public institutions, education networks, and sports clubs.",
-      body: "Instead of the maintenance overhead and security exposure of bloated content management systems, we craft lean, auditable, and enduring web platforms—combining engineering rigor, accessibility standards, and restrained institutional aesthetics.",
+      body: "Rather than maintaining bloated content management systems with exposed plugins, we build lean, auditable web platforms backed by strict accessibility standards and restrained institutional typography.",
       locationBadge: "Ankara, Turkey · Enterprise B2B Technology Team",
       teamPillars: [
         {
@@ -1638,7 +1638,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           role: "Public UX & Accessibility",
           focus: "WCAG 2.1 AA · Bento Systems",
           description:
-            "High-contrast, legible interfaces ensuring citizens of all ages and abilities access information effortlessly.",
+            "High-contrast, keyboard-navigable interfaces built so citizens of all ages and abilities reach public information without friction.",
         },
         {
           id: "security",
@@ -1717,13 +1717,13 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           question:
             "Do domain (.gov / .edu / .com) and source code ownership remain with our institution?",
           answer:
-            "Domain DNS control, institutional content, and official assets always stay under your organization’s control. Source code ownership and licensing terms are structured flexibly based on the signed agreement—offering either full repository handover for internal IT teams or a managed licensing model with ongoing maintenance.",
+            "Domain DNS control, institutional content, and official assets always stay under your organization’s control. Source code ownership and licensing terms follow your signed agreement, offering either full repository handover for internal IT teams or a managed licensing model with ongoing maintenance.",
         },
         {
           question:
             "How do institutional contracting, invoicing, and handover work?",
           answer:
-            "All engagements are governed by formal corporate agreements with clear milestones, confidentiality terms, and official invoicing—concluding with full technical handover documentation for your IT team.",
+            "All engagements are governed by formal corporate agreements with clear milestones, confidentiality terms, and official invoicing, concluding with full technical handover documentation for your IT team.",
         },
       ],
     },
@@ -1788,7 +1788,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       legalLinkLabel: "Privacy & KVKK",
       briefLinkLabel: "Executive Brief (PDF)",
       copyright: "© 2026 NormTürk. All rights reserved.",
-      subline: "Next-Generation Enterprise Web Architectures",
+      subline: "Public & Institutional Web Architectures",
     },
   },
 };

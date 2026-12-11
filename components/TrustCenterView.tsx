@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DigitalReadinessQuiz } from "@/components/DigitalReadinessQuiz";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import type { Locale } from "@/lib/i18n";
 
@@ -391,6 +392,11 @@ export function TrustCenterView({ locale }: { locale: Locale }) {
               </Button>
             </div>
           </section>
+
+          {/* Institutional Digital Readiness Self-Checkup */}
+          <div className="mt-14 overflow-hidden rounded-2xl border border-slate-200">
+            <DigitalReadinessQuiz locale={locale} />
+          </div>
 
           {/* Related Governance Docs */}
           <nav

@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Layers, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MagneticWrapper } from "@/components/MagneticWrapper";
 import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -148,7 +147,7 @@ const SCOPE_COPY: Record<Locale, ScopeCopy> = {
     copyDraftLabel: "Copy Draft",
     copiedDraftLabel: "Draft Copied",
     privacyNote:
-      "Your selections never leave your browser; this tool simply drafts a ready-to-send email.",
+      "Your selections stay inside your browser and generate a ready-to-send email draft.",
     recommendPackage: (moduleCount, timeline) => {
       if (timeline.includes("Pilot") && moduleCount <= 2) {
         return {
@@ -438,22 +437,20 @@ export function ScopeBuilder({ locale }: { locale: Locale }) {
 
           <div className="mt-6 space-y-3 border-t border-slate-800 pt-4">
             <div className="flex flex-wrap items-center gap-2.5">
-              <MagneticWrapper className="flex-1">
-                <Button
-                  asChild
-                  size="default"
-                  className="h-11 w-full rounded-xl bg-white px-4 text-xs font-semibold text-slate-950 hover:bg-slate-100"
+              <Button
+                asChild
+                size="default"
+                className="nt-btn h-11 flex-1 rounded-lg bg-white px-4 text-sm font-medium text-slate-950 hover:bg-slate-100"
+              >
+                <a
+                  href={mailtoHref}
+                  className="inline-flex items-center justify-center gap-2"
                 >
-                  <a
-                    href={mailtoHref}
-                    className="inline-flex items-center justify-center gap-2"
-                  >
-                    <Mail className="h-3.5 w-3.5" aria-hidden={true} />
-                    <span>{copy.openMailLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden={true} />
-                  </a>
-                </Button>
-              </MagneticWrapper>
+                  <Mail className="h-4 w-4" aria-hidden={true} />
+                  <span>{copy.openMailLabel}</span>
+                  <ArrowUpRight className="nt-arrow h-4 w-4" aria-hidden={true} />
+                </a>
+              </Button>
 
               <button
                 type="button"

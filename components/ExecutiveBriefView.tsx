@@ -26,7 +26,7 @@ const BRIEF_COPY: Record<
 > = {
   tr: {
     eyebrow: "Kurumsal Tanıtım Föyü · Tek Sayfa Yönetici Özeti",
-    title: "NormTürk — Kurumlar İçin Yeni Nesil Dijital Standartlar",
+    title: "NormTürk: Kamu ve Kurumlar İçin Web Mimarileri",
     subtitle:
       "Belediyeler, resmi kurumlar, eğitim ağları ve spor kulüpleri için yüksek hızlı, veritabanısız ve 6698 KVKK uyumlu web mimarileri.",
     printButtonLabel: "PDF Olarak Kaydet / Yazdır",
@@ -45,7 +45,7 @@ const BRIEF_COPY: Record<
   },
   en: {
     eyebrow: "Executive Brief · One-Page Institutional Overview",
-    title: "NormTürk — Next-Generation Digital Standards for Institutions",
+    title: "NormTürk: Public & Institutional Web Architectures",
     subtitle:
       "High-velocity, database-free, GDPR & KVKK-compliant web architectures tailored for municipalities, education networks, and sports clubs.",
     printButtonLabel: "Save as PDF / Print",

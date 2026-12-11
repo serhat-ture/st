@@ -177,17 +177,20 @@ export function CaseStudyDetailView({
 
               <div className="mt-6 space-y-8">
                 {study.productionScreens.map((screen) => (
-                  <figure
+                  <div
                     key={screen.src}
-                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
                   >
-                    <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 bg-slate-50 px-4 py-2.5">
-                      <div className="flex items-center gap-1.5" aria-hidden="true">
-                        <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                    <div className="flex flex-col justify-between gap-2 border-b border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center">
+                      <div>
+                        <h3 className="text-base font-semibold tracking-tight text-slate-900">
+                          {screen.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                          {screen.caption}
+                        </p>
                       </div>
-                      <span className="font-mono text-[11px] font-semibold text-slate-600">
+                      <span className="w-fit shrink-0 rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700">
                         {screen.badge}
                       </span>
                     </div>
@@ -200,15 +203,7 @@ export function CaseStudyDetailView({
                         className="h-auto w-full object-contain"
                       />
                     </div>
-                    <figcaption className="border-t border-slate-200/80 bg-white p-5">
-                      <h3 className="text-base font-semibold tracking-tight text-slate-900">
-                        {screen.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                        {screen.caption}
-                      </p>
-                    </figcaption>
-                  </figure>
+                  </div>
                 ))}
               </div>
             </section>

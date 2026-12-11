@@ -2,20 +2,11 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-} from "framer-motion";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
-import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { DICTIONARY, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-
-const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function LanguageSwitcher({
   locale,
@@ -36,7 +27,7 @@ export function LanguageSwitcher({
     <nav
       aria-label={label}
       className={cn(
-        "inline-flex items-center rounded-xl border border-slate-200/90 bg-white/85 p-0.5 text-xs font-medium backdrop-blur-sm",
+        "inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 text-[13px] font-medium",
         className
       )}
     >
@@ -44,14 +35,14 @@ export function LanguageSwitcher({
         href={trHref}
         lang="tr"
         hrefLang="tr"
-        aria-label="TR — Türkçe"
+        aria-label="TR: Türkçe"
         aria-current={locale === "tr" ? "page" : undefined}
         onClick={onSelect}
         className={cn(
-          "inline-flex min-h-8 items-center justify-center rounded-[10px] px-2.5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900",
+          "inline-flex min-h-8 items-center justify-center rounded-md px-2.5 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900",
           locale === "tr"
             ? "bg-slate-900 text-white"
-            : "text-slate-500 hover:text-slate-900"
+            : "text-slate-600 hover:text-slate-900"
         )}
       >
         TR
@@ -60,14 +51,14 @@ export function LanguageSwitcher({
         href={enHref}
         lang="en"
         hrefLang="en"
-        aria-label="EN — English"
+        aria-label="EN: English"
         aria-current={locale === "en" ? "page" : undefined}
         onClick={onSelect}
         className={cn(
-          "inline-flex min-h-8 items-center justify-center rounded-[10px] px-2.5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900",
+          "inline-flex min-h-8 items-center justify-center rounded-md px-2.5 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900",
           locale === "en"
             ? "bg-slate-900 text-white"
-            : "text-slate-500 hover:text-slate-900"
+            : "text-slate-600 hover:text-slate-900"
         )}
       >
         EN
@@ -94,30 +85,13 @@ export function SiteHeader({
   setIsMobileMenuOpen,
 }: SiteHeaderProps) {
   const copy = DICTIONARY[locale];
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-  const topSentinelRef = useRef<HTMLDivElement | null>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
   const mobileDrawerRef = useRef<HTMLDivElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
-
-  useEffect(() => {
-    const sentinel = topSentinelRef.current;
-    if (!sentinel) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsScrolled(!entry.isIntersecting),
-      { threshold: 0 }
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (isSubpage) return;
@@ -171,7 +145,7 @@ export function SiteHeader({
     if (isSubpage) return;
     event.preventDefault();
     setIsMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
     if (window.location.hash) {
       window.history.replaceState(
         null,
@@ -195,56 +169,43 @@ export function SiteHeader({
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-slate-950 focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-slate-900 focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900"
       >
         {skipToContentLabel}
       </a>
 
-      <div
-        ref={topSentinelRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 h-6 w-full"
-      />
-
-      <header
-        className={cn(
-          "sticky top-0 z-50 w-full transition-colors duration-300",
-          isScrolled || isMobileMenuOpen || isSubpage
-            ? "border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-[0_1px_24px_-12px_rgba(15,23,42,0.12)]"
-            : "border-b border-transparent bg-transparent"
-        )}
-      >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-20 md:px-10">
+      <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-[72px] md:px-10">
           {isSubpage ? (
             <Link
               href={homeBase}
-              className="group inline-flex items-baseline gap-0.5 rounded-sm text-xl font-semibold tracking-tighter text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-4"
+              className="group inline-flex items-baseline gap-0.5 rounded-sm text-xl font-medium tracking-tight text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-4"
             >
               <span>Norm</span>
-              <span className="font-bold text-slate-900">Türk</span>
+              <span className="font-semibold text-slate-900">Türk</span>
               <span
                 aria-hidden="true"
-                className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-900 transition-transform duration-300 group-hover:scale-125"
+                className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-900"
               />
             </Link>
           ) : (
             <a
               href="#top"
               onClick={handleLogoClick}
-              className="group inline-flex items-baseline gap-0.5 rounded-sm text-xl font-semibold tracking-tighter text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-4"
+              className="group inline-flex items-baseline gap-0.5 rounded-sm text-xl font-medium tracking-tight text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 focus-visible:ring-offset-4"
             >
               <span>Norm</span>
-              <span className="font-bold text-slate-900">Türk</span>
+              <span className="font-semibold text-slate-900">Türk</span>
               <span
                 aria-hidden="true"
-                className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-900 transition-transform duration-300 group-hover:scale-125"
+                className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-blue-900"
               />
             </a>
           )}
 
           <nav
             aria-label={copy.header.navLabel}
-            className="hidden items-center gap-7 lg:gap-9 md:flex"
+            className="hidden items-center gap-7 md:flex lg:gap-8"
           >
             {copy.header.navItems.map((item) => {
               const isActive = !isSubpage && activeSection === item.href;
@@ -252,12 +213,12 @@ export function SiteHeader({
                 <Link
                   key={item.href}
                   href={resolveHref(item.href)}
-                  className="group relative py-1 text-sm font-medium text-slate-500 transition-colors duration-200 hover:text-slate-900 focus:outline-none focus-visible:text-slate-900"
+                  className="group relative py-1 text-[15px] font-medium text-slate-600 transition-colors duration-150 hover:text-slate-900 focus:outline-none focus-visible:text-slate-900"
                 >
                   <span>{item.label}</span>
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                    className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-slate-900 transition-transform duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
                   />
                 </Link>
               ) : (
@@ -266,20 +227,20 @@ export function SiteHeader({
                   href={item.href}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "group relative py-1 text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:text-slate-900",
+                    "group relative py-1 text-[15px] font-medium transition-colors duration-150 focus:outline-none focus-visible:text-slate-900",
                     isActive
                       ? "text-slate-900"
-                      : "text-slate-500 hover:text-slate-900"
+                      : "text-slate-600 hover:text-slate-900"
                   )}
                 >
                   <span>{item.label}</span>
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute inset-x-0 bottom-0 h-px origin-left bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      "absolute inset-x-0 -bottom-0.5 origin-left bg-slate-900 transition-transform duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
                       isActive
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                        ? "h-0.5 scale-x-100"
+                        : "h-px scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
                     )}
                   />
                 </a>
@@ -295,11 +256,10 @@ export function SiteHeader({
               enHref={enHref}
             />
 
-            <MagneticWrapper className="hidden sm:inline-block">
+            <div className="hidden sm:block">
               <Button
                 asChild
-                size="sm"
-                className="relative h-10 rounded-xl border border-slate-800/80 bg-slate-900 px-5 text-sm font-medium text-white shadow-[0_0_24px_-6px_rgba(30,58,138,0.45)] transition-all duration-300 hover:bg-slate-800 hover:shadow-[0_0_32px_-4px_rgba(30,58,138,0.65)]"
+                className="nt-btn h-11 rounded-lg bg-slate-900 px-5 text-[15px] font-medium text-white hover:bg-slate-800"
               >
                 <a
                   href="mailto:info@normturk.dev"
@@ -307,12 +267,12 @@ export function SiteHeader({
                 >
                   <span>{copy.header.ctaLabel}</span>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 opacity-80"
+                    className="nt-arrow h-4 w-4 opacity-85"
                     aria-hidden={true}
                   />
                 </a>
               </Button>
-            </MagneticWrapper>
+            </div>
 
             <button
               ref={mobileMenuButtonRef}
@@ -325,7 +285,7 @@ export function SiteHeader({
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/90 text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-900 md:hidden"
             >
               {isMobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden={true} />
@@ -335,111 +295,91 @@ export function SiteHeader({
             </button>
           </div>
         </div>
-        {!isSubpage && !prefersReducedMotion && (
-          <motion.div
-            aria-hidden="true"
-            style={{ scaleX: scrollYProgress }}
-            className="h-px w-full origin-left bg-gradient-to-r from-slate-900 via-blue-800 to-blue-600"
-          />
-        )}
       </header>
 
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <>
-            <motion.div
-              key="mobile-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-              onClick={() => closeMobileMenu(true)}
-              aria-hidden="true"
-              className="fixed inset-0 top-16 z-40 bg-slate-950/25 backdrop-blur-xs md:hidden"
-            />
-            <motion.div
-              key="mobile-drawer"
-              id="mobile-nav-drawer"
-              ref={mobileDrawerRef}
-              tabIndex={-1}
-              role="dialog"
-              aria-modal="true"
-              aria-label={copy.header.mobileDialogLabel}
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-              className="fixed inset-x-0 top-16 z-50 border-b border-slate-200 bg-white/95 px-6 pb-8 pt-4 shadow-xl backdrop-blur-md focus:outline-none md:hidden"
+      {isMobileMenuOpen && (
+        <>
+          <div
+            onClick={() => closeMobileMenu(true)}
+            aria-hidden="true"
+            className="fixed inset-0 top-16 z-40 bg-slate-950/25 md:hidden"
+          />
+          <div
+            id="mobile-nav-drawer"
+            ref={mobileDrawerRef}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-label={copy.header.mobileDialogLabel}
+            className="fixed inset-x-0 top-16 z-50 border-b border-slate-200 bg-white px-6 pb-8 pt-4 focus:outline-none md:hidden"
+          >
+            <nav
+              aria-label={copy.header.mobileNavLabel}
+              className="flex flex-col"
             >
-              <nav
-                aria-label={copy.header.mobileNavLabel}
-                className="flex flex-col"
-              >
-                {copy.header.navItems.map((item) => {
-                  const isActive = !isSubpage && activeSection === item.href;
-                  return isSubpage ? (
-                    <Link
-                      key={item.href}
-                      href={resolveHref(item.href)}
-                      onClick={() => closeMobileMenu(false)}
-                      className="flex items-center justify-between border-b border-slate-100 py-4 text-base font-medium text-slate-800 transition-colors hover:text-blue-900"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowRight
-                        className="h-4 w-4 text-slate-400"
-                        aria-hidden={true}
-                      />
-                    </Link>
-                  ) : (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      aria-current={isActive ? "location" : undefined}
-                      onClick={() => closeMobileMenu(false)}
-                      className={cn(
-                        "flex items-center justify-between border-b border-slate-100 py-4 text-base font-medium transition-colors hover:text-blue-900",
-                        isActive ? "text-blue-900 font-semibold" : "text-slate-800"
-                      )}
-                    >
-                      <span>{item.label}</span>
-                      <ArrowRight
-                        className={cn(
-                          "h-4 w-4",
-                          isActive ? "text-blue-900" : "text-slate-400"
-                        )}
-                        aria-hidden={true}
-                      />
-                    </a>
-                  );
-                })}
-              </nav>
-              <div className="mt-6 flex items-center justify-between gap-3">
-                <LanguageSwitcher
-                  locale={locale}
-                  label={copy.header.languageNavLabel}
-                  trHref={trHref}
-                  enHref={enHref}
-                  onSelect={() => closeMobileMenu(false)}
-                />
-                <Button
-                  asChild
-                  size="lg"
-                  className="h-12 flex-1 rounded-xl bg-slate-900 text-sm font-medium text-white hover:bg-slate-800"
-                >
-                  <a
-                    href="mailto:info@normturk.dev"
+              {copy.header.navItems.map((item) => {
+                const isActive = !isSubpage && activeSection === item.href;
+                return isSubpage ? (
+                  <Link
+                    key={item.href}
+                    href={resolveHref(item.href)}
                     onClick={() => closeMobileMenu(false)}
-                    className="inline-flex items-center justify-center gap-2"
+                    className="flex min-h-14 items-center justify-between border-b border-slate-100 text-base font-medium text-slate-900 transition-colors hover:text-blue-900"
                   >
-                    <span>{copy.header.ctaLabel}</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden={true} />
+                    <span>{item.label}</span>
+                    <ArrowRight
+                      className="h-4 w-4 text-slate-400"
+                      aria-hidden={true}
+                    />
+                  </Link>
+                ) : (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? "location" : undefined}
+                    onClick={() => closeMobileMenu(false)}
+                    className={cn(
+                      "flex min-h-14 items-center justify-between border-b border-slate-100 text-base font-medium transition-colors hover:text-blue-900",
+                      isActive ? "font-semibold text-blue-900" : "text-slate-900"
+                    )}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight
+                      className={cn(
+                        "h-4 w-4",
+                        isActive ? "text-blue-900" : "text-slate-400"
+                      )}
+                      aria-hidden={true}
+                    />
                   </a>
-                </Button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                );
+              })}
+            </nav>
+            <div className="mt-6 flex items-center justify-between gap-3">
+              <LanguageSwitcher
+                locale={locale}
+                label={copy.header.languageNavLabel}
+                trHref={trHref}
+                enHref={enHref}
+                onSelect={() => closeMobileMenu(false)}
+              />
+              <Button
+                asChild
+                className="nt-btn h-12 flex-1 rounded-lg bg-slate-900 text-base font-medium text-white hover:bg-slate-800"
+              >
+                <a
+                  href="mailto:info@normturk.dev"
+                  onClick={() => closeMobileMenu(false)}
+                  className="inline-flex items-center justify-center gap-2"
+                >
+                  <span>{copy.header.ctaLabel}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden={true} />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </>
+      )}
     </>
   );
 }
@@ -447,9 +387,11 @@ export function SiteHeader({
 export function SiteFooter({
   locale,
   inert,
+  closingSlot,
 }: {
   locale: Locale;
   inert?: boolean;
+  closingSlot?: React.ReactNode;
 }) {
   const copy = DICTIONARY[locale];
   const legalHref = locale === "tr" ? "/kvkk" : "/en/privacy";
@@ -472,82 +414,95 @@ export function SiteFooter({
       inert={inert || undefined}
       className="scroll-mt-20 border-t border-slate-900 bg-slate-950 text-slate-300"
     >
-      <div className="mx-auto max-w-7xl px-6 pb-14 pt-24 md:px-10 md:pt-28">
-        <div className="flex flex-col justify-between gap-12 border-b border-slate-800/80 pb-16 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              {copy.footer.eyebrow}
-            </p>
-            <p className="mt-4 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-              {copy.footer.tagline}
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-4 text-sm">
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="mailto:info@normturk.dev"
-                className="inline-flex items-center gap-2.5 font-medium text-white transition-colors hover:text-blue-300"
-              >
-                <Mail className="h-4 w-4 text-slate-400" aria-hidden={true} />
-                <span>info@normturk.dev</span>
-              </a>
-              <CopyEmailButton locale={locale} variant="dark" />
+      <div className="mx-auto max-w-7xl px-6 pb-14 pt-20 md:px-10 md:pt-28">
+        {closingSlot ? (
+          <div className="border-b border-slate-800/80 pb-16">{closingSlot}</div>
+        ) : (
+          <div className="flex flex-col justify-between gap-10 border-b border-slate-800/80 pb-14 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <p className="text-[13px] font-medium text-blue-300">
+                {copy.footer.eyebrow}
+              </p>
+              <p className="mt-3 text-3xl font-medium tracking-tight text-white md:text-4xl">
+                {copy.footer.tagline}
+              </p>
             </div>
-            <div className="inline-flex items-center gap-2.5 text-slate-400">
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                asChild
+                className="nt-btn h-11 rounded-lg bg-white px-6 text-[15px] font-medium text-slate-950 hover:bg-slate-100"
+              >
+                <a
+                  href="mailto:info@normturk.dev"
+                  className="inline-flex items-center gap-2"
+                >
+                  <Mail className="h-4 w-4" aria-hidden={true} />
+                  <span>{copy.closingCta.primaryCta}</span>
+                  <ArrowUpRight className="nt-arrow h-4 w-4" aria-hidden={true} />
+                </a>
+              </Button>
+              <CopyEmailButton locale={locale} variant="dark" className="h-11 px-4 text-sm" />
+            </div>
+          </div>
+        )}
+
+        {/* Directory & Direct Contact Row */}
+        <div className="mt-12 flex flex-col justify-between gap-8 border-b border-slate-800/80 pb-10 md:flex-row md:items-center">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <a
+              href="mailto:info@normturk.dev"
+              className="inline-flex items-center gap-2 font-medium text-white transition-colors hover:text-blue-300"
+            >
+              <Mail className="h-4 w-4 text-slate-400" aria-hidden={true} />
+              <span>info@normturk.dev</span>
+            </a>
+            <span className="inline-flex items-center gap-2 text-slate-400">
               <MapPin className="h-4 w-4 text-slate-500" aria-hidden={true} />
               <span>{copy.footer.location}</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
-              <Link
-                href={trustHref}
-                className="text-xs font-medium text-blue-300 underline-offset-4 transition-colors hover:text-white hover:underline"
-              >
-                {trustLabel}
-              </Link>
-              <span aria-hidden="true" className="text-slate-700">
-                ·
-              </span>
-              <Link
-                href={a11yHref}
-                className="text-xs font-medium text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline"
-              >
-                {a11yLabel}
-              </Link>
-              <span aria-hidden="true" className="text-slate-700">
-                ·
-              </span>
-              <Link
-                href={briefHref}
-                className="text-xs font-medium text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline"
-              >
-                {copy.footer.briefLinkLabel}
-              </Link>
-              <span aria-hidden="true" className="text-slate-700">
-                ·
-              </span>
-              <Link
-                href={legalHref}
-                className="text-xs font-medium text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
-              >
-                {copy.footer.legalLinkLabel}
-              </Link>
-              <span aria-hidden="true" className="text-slate-700">
-                ·
-              </span>
-              <a
-                href={`mailto:info@normturk.dev?subject=${encodeURIComponent(
-                  securitySubject
-                )}`}
-                className="text-xs font-medium text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
-              >
-                {securityLabel}
-              </a>
-            </div>
+            </span>
           </div>
+
+          <nav
+            aria-label={copy.footer.eyebrow}
+            className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm"
+          >
+            <Link
+              href={trustHref}
+              className="font-medium text-blue-300 transition-colors hover:text-white"
+            >
+              {trustLabel}
+            </Link>
+            <Link
+              href={a11yHref}
+              className="font-medium text-slate-300 transition-colors hover:text-white"
+            >
+              {a11yLabel}
+            </Link>
+            <Link
+              href={briefHref}
+              className="font-medium text-slate-300 transition-colors hover:text-white"
+            >
+              {copy.footer.briefLinkLabel}
+            </Link>
+            <Link
+              href={legalHref}
+              className="font-medium text-slate-400 transition-colors hover:text-white"
+            >
+              {copy.footer.legalLinkLabel}
+            </Link>
+            <a
+              href={`mailto:info@normturk.dev?subject=${encodeURIComponent(
+                securitySubject
+              )}`}
+              className="font-medium text-slate-400 transition-colors hover:text-white"
+            >
+              {securityLabel}
+            </a>
+          </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 text-[13px] text-slate-400 sm:flex-row sm:items-center">
           <p>{copy.footer.copyright}</p>
           <p>{copy.footer.subline}</p>
         </div>
@@ -555,4 +510,3 @@ export function SiteFooter({
     </footer>
   );
 }
-

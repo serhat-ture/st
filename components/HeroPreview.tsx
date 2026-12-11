@@ -397,31 +397,26 @@ export function HeroPreview({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.9, delay: 0.16, ease: EASE_OUT_EXPO }}
+      initial={{ scale: 0.985 }}
+      animate={{ scale: 1 }}
+      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
       className="relative"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-[32px] bg-gradient-to-br from-blue-900/[0.08] via-slate-300/20 to-transparent blur-2xl"
-      />
-
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-20px_rgba(15,23,42,0.16)]">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_16px_40px_-24px_rgba(15,23,42,0.14)]">
         {/* Browser Chrome Bar */}
-        <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 bg-slate-50/90 px-4 py-3">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
             <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
             <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
           </div>
 
-          <div className="flex min-w-0 items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-500">
+          <div className="flex min-w-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1 font-mono text-xs font-medium text-slate-600">
             <Lock className="h-3 w-3 shrink-0 text-blue-900" aria-hidden={true} />
             <span className="truncate">{activeUrl}</span>
           </div>
 
-          <span className="hidden items-center gap-1.5 rounded-full bg-blue-950/5 px-2.5 py-0.5 text-[10px] font-semibold text-blue-900 sm:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-full bg-blue-950/5 px-2.5 py-0.5 text-xs font-medium text-blue-900 sm:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
             {preview.statusBadge}
           </span>
