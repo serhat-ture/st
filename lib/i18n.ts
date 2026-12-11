@@ -316,7 +316,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       ],
     },
     hero: {
-      eyebrow: "Belediye, Eğitim ve Spor Kurumları İçin Web Mimarisi",
+      eyebrow: "NormTürk Teknoloji Mimarisi",
       headlineStart: "Kamu kurumları için",
       headlineAccent: "yüksek hızlı web portalları.",
       subtitle:
@@ -1055,8 +1055,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       ],
     },
     hero: {
-      eyebrow:
-        "Web Architecture for Municipalities, Education Networks & Sports Clubs",
+      eyebrow: "NormTürk Technology Architecture",
       headlineStart: "High-speed web portals",
       headlineAccent: "for public institutions.",
       subtitle:
